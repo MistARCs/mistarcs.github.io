@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MistARCs — Zero-Trace Distributed Storage Architecture</title>
+  <meta name="description" content="Zero-trace distributed storage architecture. Built for resilience, privacy, and true data autonomy." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #111622;
+      --border: #1e2738;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --green: #34d399;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(52, 211, 153, 0.04) 0%, transparent 45%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    header {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-family: var(--mono);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 .highlight {
+      background: linear-gradient(90deg, #e2e8f0 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 2.5rem;
+    }
+
+    .terminal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 3.5rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .terminal-bar {
+      background: #161d2c;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .t-btn {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .t-red { background: #ef4444; }
+    .t-yellow { background: #f59e0b; }
+    .t-green { background: #10b981; }
+
+    .t-title {
+      margin-left: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .terminal-body {
+      padding: 1.35rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    .prompt { color: var(--green); }
+    .cmd { color: var(--text); }
+    .comment { color: #64748b; }
+    .accent { color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(17, 22, 34, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .cta-text h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .cta-text p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #0b0e14;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .tagline {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--muted);
+    }
+
+    footer a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="logo"><span>&gt;_</span> MistARCs</a>
+      <div class="nav-links">
+        <a href="https://github.com/MistARCs" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://it.extr3m.de" target="_blank" rel="noopener">extr3m.IT</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="badge">
+      <span class="dot"></span>
+      In Active Development · Public Alpha v0.1 Soon
+    </div>
+
+    <h1>
+      <span class="highlight">Zero-trace</span> distributed storage architecture.
+    </h1>
+
+    <p class="subtitle">
+      <strong>MistARCs</strong> is an upcoming open-source, memory-first storage engine designed to decouple sensitive data from single providers, single jurisdictions, and local disk traces.
+    </p>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="t-btn t-red"></span>
+        <span class="t-btn t-yellow"></span>
+        <span class="t-btn t-green"></span>
+        <span class="t-title">ephemeral-session — memfd_create (RAM-only)</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="comment"># Ephemeral execution: zero local binary, zero swap, zero disk footprint</span></div>
+        <div><span class="prompt">$</span> <span class="cmd">marc status --pool multi-jurisdiction</span></div>
+        <div><span class="accent">[OK]</span> Memory locked (mlockall) · Dual-Vault catalog decrypted in RAM</div>
+        <div><span class="accent">[OK]</span> Shards distributed across 4 autonomous backends (S3 · IMAP · SFTP · Git)</div>
+        <div><span class="prompt">$</span> <span class="cmd">_</span></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="card-tag">01 // Provider-Independent</span>
+        <h3>Autonomous Multi-Cloud RAID</h3>
+        <p>
+          Encrypt locally and split data into parity shards across heterogeneous backends—from S3 and SFTP to stealth IMAP mailboxes.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">02 // Zero-Trace Client</span>
+        <h3>Ephemeral In-Memory Core</h3>
+        <p>
+          Built in Rust for fileless RAM execution, locked memory pages, and automatic zeroization without leaving local forensic footprints.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">03 // Resilient by Default</span>
+        <h3>Censorship &amp; Outage Survival</h3>
+        <p>
+          Survive provider takedowns, API throttling, and regional blocks with stateless seed recovery and plausible deniability.
+        </p>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div class="cta-text">
+        <h2>Follow the Architecture</h2>
+        <p>Source code, technical specifications, and public alpha releases are hosted on GitHub.</p>
+      </div>
+      <a href="https://github.com/MistARCs" target="_blank" rel="noopener" class="btn">
+        View on GitHub &rarr;
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="tagline">Leave no local trace. Trust no single node. — Fade into the MistARCs.</div>
+      <div>Maintained by <a href="https://it.extr3m.de" target="_blank" rel="noopener">extr3m.IT</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>
