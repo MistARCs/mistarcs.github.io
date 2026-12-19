@@ -82,7 +82,7 @@
     <rect x="280" y="326" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="380"  y="348" fill="#e6edf3">IMAP</text>
     <rect x="500" y="326" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="600"  y="348" fill="#e6edf3">Telegram</text>
     <rect x="720" y="326" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="820"  y="348" fill="#e6edf3">local / NAS</text>
-    <rect x="940" y="326" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="1040" y="348" fill="#8b949e">SFTP (planned)</text>
+    <rect x="940" y="326" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="1040" y="348" fill="#8b949e">SFTP</text>
   </g>
 
   <!-- add your own -->
