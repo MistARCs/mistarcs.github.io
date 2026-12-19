@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="2" y="2" width="1036" height="496" rx="16" fill="#0d1117" stroke="#30363d"/>
+
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#e6edf3">Why MistARCs is different</text>
+  <text x="40" y="72" font-size="13" fill="#8b949e">Existing tools each cover part of the idea. MistARCs combines them — and adds per-file choice and disguise.</text>
+
+  <!-- highlight MistARCs column -->
+  <rect x="832" y="92" width="168" height="330" rx="10" fill="#1f6feb" fill-opacity="0.12" stroke="#58a6ff"/>
+
+  <!-- column headers -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <text x="430" y="116" fill="#e6edf3">rclone</text>
+    <text x="580" y="116" fill="#e6edf3">restic / borg</text>
+    <text x="730" y="116" fill="#e6edf3">Tahoe-LAFS</text>
+    <text x="916" y="116" fill="#58a6ff">MistARCs</text>
+  </g>
+  <line x1="40" y1="128" x2="1000" y2="128" stroke="#30363d" stroke-width="1"/>
+
+  <!-- rows -->
+  <g font-size="13">
+    <!-- row labels -->
+    <text x="56" y="162" fill="#e6edf3">Zero-knowledge encryption</text>
+    <text x="56" y="208" fill="#e6edf3">Erasure coding (k of n)</text>
+    <text x="56" y="254" fill="#e6edf3">Consumer / any clouds</text>
+    <text x="56" y="300" fill="#e6edf3">Per-file storage choice</text>
+    <text x="56" y="346" fill="#e6edf3">Disguise (steganography)</text>
+    <text x="56" y="392" fill="#e6edf3">Hidden / wandering index</text>
+  </g>
+
+  <!-- marks: columns at x 430,580,730,916 ; rows baseline y 162..392 step 46 -->
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <!-- row 1: zero-knowledge -->
+    <text x="430" y="163" fill="#3fb950">✓</text><text x="580" y="163" fill="#3fb950">✓</text><text x="730" y="163" fill="#3fb950">✓</text><text x="916" y="163" fill="#3fb950">✓</text>
+    <!-- row 2: erasure -->
+    <text x="430" y="209" fill="#6e7681">—</text><text x="580" y="209" fill="#6e7681">—</text><text x="730" y="209" fill="#3fb950">✓</text><text x="916" y="209" fill="#3fb950">✓</text>
+    <!-- row 3: any clouds -->
+    <text x="430" y="255" fill="#3fb950">✓</text><text x="580" y="255" fill="#3fb950">✓</text><text x="730" y="255" fill="#6e7681">—</text><text x="916" y="255" fill="#3fb950">✓</text>
+    <!-- row 4: per-file -->
+    <text x="430" y="301" fill="#6e7681">—</text><text x="580" y="301" fill="#6e7681">—</text><text x="730" y="301" fill="#6e7681">—</text><text x="916" y="301" fill="#3fb950">✓</text>
+    <!-- row 5: disguise -->
+    <text x="430" y="347" fill="#6e7681">—</text><text x="580" y="347" fill="#6e7681">—</text><text x="730" y="347" fill="#6e7681">—</text><text x="916" y="347" fill="#3fb950">✓</text>
+    <!-- row 6: hidden index -->
+    <text x="430" y="393" fill="#6e7681">—</text><text x="580" y="393" fill="#6e7681">—</text><text x="730" y="393" fill="#6e7681">—</text><text x="916" y="393" fill="#3fb950">✓</text>
+  </g>
+
+  <!-- row separators -->
+  <g stroke="#30363d" stroke-width="0.8">
+    <line x1="40" y1="174" x2="1000" y2="174"/>
+    <line x1="40" y1="220" x2="1000" y2="220"/>
+    <line x1="40" y1="266" x2="1000" y2="266"/>
+    <line x1="40" y1="312" x2="1000" y2="312"/>
+    <line x1="40" y1="358" x2="1000" y2="358"/>
+  </g>
+
+  <text x="40" y="452" font-size="11.5" fill="#8b949e">Tahoe-LAFS spreads data too, but over its own storage grid, not ordinary clouds. "crypt" is an optional rclone module.</text>
+  <text x="40" y="472" font-size="11.5" fill="#8b949e">Based on each tool's typical use; features evolve.</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#58a6ff"/></marker>
+    <marker id="arrm" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#8b949e"/></marker>
+    <g id="lk" stroke="#bc8cff">
+      <path d="M2 5 V4 a3 3 0 0 1 6 0 V5" fill="none" stroke-width="1.4"/>
+      <rect x="0.5" y="5" width="9" height="7" rx="1.5" fill="#bc8cff" stroke="none"/>
+    </g>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="466" rx="16" fill="#0d1117" stroke="#30363d"/>
+
+  <!-- header -->
+  <text x="40" y="42" font-size="26" font-weight="700" fill="#e6edf3">MistARCs</text>
+  <text x="176" y="42" font-size="17" font-weight="600" fill="#8b949e">— a zero-knowledge RAID across many independent storages</text>
+  <text x="40" y="66" font-size="13" fill="#8b949e">Each file is encrypted, split with Reed-Solomon and spread across storages you choose. Lose some storages — still get the file back.</text>
+
+  <!-- pipeline -->
+  <!-- 1 File -->
+  <rect x="40" y="90" width="165" height="92" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="122" y="132" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">File</text>
+  <text x="122" y="152" font-size="11" fill="#8b949e" text-anchor="middle">processed in RAM</text>
+
+  <!-- 2 Segment -->
+  <rect x="231" y="90" width="165" height="92" rx="10" fill="#161b22" stroke="#30363d"/>
+  <circle cx="251" cy="110" r="11" fill="#1f6feb"/><text x="251" y="114" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="313" y="132" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Segment</text>
+  <text x="313" y="152" font-size="11" fill="#8b949e" text-anchor="middle">4 MB blocks</text>
+
+  <!-- 3 Encrypt -->
+  <rect x="422" y="90" width="165" height="92" rx="10" fill="#161b22" stroke="#30363d"/>
+  <circle cx="442" cy="110" r="11" fill="#1f6feb"/><text x="442" y="114" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="504" y="130" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Encrypt</text>
+  <text x="504" y="149" font-size="10.5" fill="#8b949e" text-anchor="middle">XChaCha20-Poly1305</text>
+  <text x="504" y="163" font-size="10.5" fill="#8b949e" text-anchor="middle">per-file key</text>
+
+  <!-- 4 Erasure -->
+  <rect x="613" y="90" width="165" height="92" rx="10" fill="#161b22" stroke="#30363d"/>
+  <circle cx="633" cy="110" r="11" fill="#1f6feb"/><text x="633" y="114" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="695" y="130" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Erasure code</text>
+  <text x="695" y="149" font-size="10.5" fill="#8b949e" text-anchor="middle">Reed-Solomon</text>
+  <text x="695" y="163" font-size="10.5" fill="#8b949e" text-anchor="middle">k of n</text>
+
+  <!-- 5 Fragments -->
+  <rect x="804" y="90" width="165" height="92" rx="10" fill="#161b22" stroke="#bc8cff"/>
+  <use href="#lk" x="820" y="104"/>
+  <text x="895" y="130" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">n Fragments</text>
+  <text x="895" y="149" font-size="10.5" fill="#8b949e" text-anchor="middle">GUID names</text>
+  <text x="895" y="163" font-size="10.5" fill="#8b949e" text-anchor="middle">encrypted header</text>
+
+  <!-- 6 Transformers (optional) -->
+  <rect x="995" y="90" width="165" height="92" rx="10" fill="#161b22" stroke="#d29922" stroke-dasharray="5 4"/>
+  <text x="1077" y="124" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Transformers</text>
+  <text x="1077" y="141" font-size="10" fill="#d29922" text-anchor="middle">optional — disguise</text>
+  <text x="1077" y="157" font-size="9.5" fill="#8b949e" text-anchor="middle">PNG · WAV · EML · PDF · …</text>
+
+  <!-- pipeline arrows -->
+  <line x1="207" y1="136" x2="227" y2="136" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="398" y1="136" x2="418" y2="136" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="589" y1="136" x2="609" y2="136" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="780" y1="136" x2="800" y2="136" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="971" y1="136" x2="991" y2="136" stroke="#d29922" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+
+  <!-- arrows down into storage -->
+  <line x1="895" y1="182" x2="895" y2="214" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arrm)"/>
+  <line x1="1077" y1="182" x2="1077" y2="214" stroke="#8b949e" stroke-width="1.6" marker-end="url(#arrm)"/>
+
+  <!-- storage pool -->
+  <rect x="40" y="216" width="1120" height="232" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="60" y="244" font-size="15" font-weight="700" fill="#e6edf3">Heterogeneous storage pool</text>
+  <text x="60" y="264" font-size="12" fill="#8b949e">Pick any subset per file — one fragment per storage. No storage ever sees plaintext or the file name.</text>
+
+  <!-- pills row 1 -->
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="60"  y="282" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="160"  y="304" fill="#e6edf3">S3</text>
+    <rect x="280" y="282" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="380"  y="304" fill="#e6edf3">WebDAV</text>
+    <rect x="500" y="282" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="600"  y="304" fill="#e6edf3">FTP</text>
+    <rect x="720" y="282" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="820"  y="304" fill="#e6edf3">OneDrive</text>
+    <rect x="940" y="282" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="1040" y="304" fill="#e6edf3">Google Drive</text>
+    <!-- row 2 -->
+    <rect x="60"  y="326" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="160"  y="348" fill="#e6edf3">Dropbox</text>
+    <rect x="280" y="326" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="380"  y="348" fill="#e6edf3">IMAP</text>
+    <rect x="500" y="326" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="600"  y="348" fill="#e6edf3">Telegram</text>
+    <rect x="720" y="326" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="820"  y="348" fill="#e6edf3">local / NAS</text>
+    <rect x="940" y="326" width="200" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="1040" y="348" fill="#8b949e">SFTP (planned)</text>
+  </g>
+
+  <!-- add your own -->
+  <rect x="60" y="376" width="1080" height="52" rx="10" fill="#161b22" stroke="#58a6ff" stroke-dasharray="6 4"/>
+  <text x="600" y="400" font-size="14" font-weight="600" fill="#58a6ff" text-anchor="middle">Add your own</text>
+  <text x="600" y="418" font-size="12" fill="#8b949e" text-anchor="middle">If it can store and read data (put / get), it can be a backend. Open plugin API — any service you can imagine.</text>
+</svg>
