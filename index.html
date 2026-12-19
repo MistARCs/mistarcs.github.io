@@ -186,6 +186,32 @@
     .comment { color: #64748b; }
     .accent { color: var(--accent); }
 
+    .diagrams {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+    }
+
+    .diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .diagram img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -343,6 +369,18 @@
         <div><span class="prompt">$</span> <span class="cmd">_</span></div>
       </div>
     </div>
+
+    <section class="diagrams">
+      <h2 class="section-title">How it works</h2>
+      <figure class="diagram">
+        <img src="architecture.svg" alt="MistARCs architecture: each file is encrypted, split with Reed-Solomon and spread across many storages you choose — any k of n restore it" loading="lazy" />
+      </figure>
+
+      <h2 class="section-title">Why it's different</h2>
+      <figure class="diagram">
+        <img src="comparison.svg" alt="MistARCs compared to rclone, restic/borg and Tahoe-LAFS: it combines zero-knowledge encryption, erasure coding and any clouds, and adds per-file choice, disguise and a hidden index" loading="lazy" />
+      </figure>
+    </section>
 
     <div class="grid">
       <div class="card">
