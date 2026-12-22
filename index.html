@@ -3,330 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MistARCs — Zero-Trace Distributed Storage Architecture</title>
-  <meta name="description" content="Zero-trace distributed storage architecture. Built for resilience, privacy, and true data autonomy." />
-  <style>
-    :root {
-      --bg: #0b0e14;
-      --surface: #111622;
-      --border: #1e2738;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.15);
-      --green: #34d399;
-      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
-        radial-gradient(circle at 85% 30%, rgba(52, 211, 153, 0.04) 0%, transparent 45%);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.65;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      width: 100%;
-    }
-
-    header {
-      padding: 2rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-family: var(--mono);
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    main {
-      flex: 1;
-      padding: 4.5rem 0 3.5rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--green);
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      margin-bottom: 1.5rem;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-    }
-
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-    }
-
-    h1 .highlight {
-      background: linear-gradient(90deg, #e2e8f0 0%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 650px;
-      margin-bottom: 2.5rem;
-    }
-
-    .terminal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 3.5rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-    }
-
-    .terminal-bar {
-      background: #161d2c;
-      padding: 0.65rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .t-btn {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-
-    .t-red { background: #ef4444; }
-    .t-yellow { background: #f59e0b; }
-    .t-green { background: #10b981; }
-
-    .t-title {
-      margin-left: 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .terminal-body {
-      padding: 1.35rem 1.5rem;
-      font-family: var(--mono);
-      font-size: 0.88rem;
-      line-height: 1.75;
-      overflow-x: auto;
-    }
-
-    .prompt { color: var(--green); }
-    .cmd { color: var(--text); }
-    .comment { color: #64748b; }
-    .accent { color: var(--accent); }
-
-    .diagrams {
-      margin-bottom: 3.5rem;
-    }
-
-    .section-title {
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.1rem;
-    }
-
-    .diagram {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-    }
-
-    .diagram img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 3.5rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: rgba(56, 189, 248, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .card-tag {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-      color: var(--text);
-    }
-
-    .card p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .cta-box {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(17, 22, 34, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .cta-text h2 {
-      font-size: 1.25rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .cta-text p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--accent);
-      color: #0b0e14;
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 0.75rem 1.35rem;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: opacity 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:hover {
-      opacity: 0.92;
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .tagline {
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--accent);
-    }
-
-    footer a {
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px dotted var(--muted);
-    }
-
-    footer a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-  </style>
+  <title>MistARCs — Encrypted storage across many independent providers</title>
+  <meta name="description" content="Open-source, zero-knowledge storage that encrypts your files and spreads them across many independent providers — so no single provider, jurisdiction or outage can take your data offline." />
+  <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
 
@@ -345,30 +24,38 @@
       <span class="dot"></span>
       In Active Development · Public Alpha v0.1 Soon
     </div>
+    <div class="badge fund">
+      <span class="dot"></span>
+      EU / NGI open-source funding applied for · cloud-storage sovereignty
+    </div>
 
     <h1>
-      <span class="highlight">Zero-trace</span> distributed storage architecture.
+      <span class="highlight">Provider-independent</span> encrypted storage.
     </h1>
 
     <p class="subtitle">
-      <strong>MistARCs</strong> is an upcoming open-source, memory-first storage engine designed to decouple sensitive data from single providers, single jurisdictions, and local disk traces.
+      <strong>MistARCs</strong> is an upcoming open-source, zero-knowledge storage engine that spreads your encrypted files across many independent providers — so no single provider, jurisdiction or outage can take your data offline.
     </p>
+    <p class="platform-note"><strong>Security scales with your platform:</strong> the maximum anti-forensic guarantees target the Tails edition; on Windows, Linux and mobile MistARCs stays as private as possible <strong>without modifying your OS</strong>.</p>
 
     <div class="terminal">
       <div class="terminal-bar">
         <span class="t-btn t-red"></span>
         <span class="t-btn t-yellow"></span>
         <span class="t-btn t-green"></span>
-        <span class="t-title">ephemeral-session — memfd_create (RAM-only)</span>
+        <span class="t-title">mistarcs — encrypted, provider-independent storage</span>
       </div>
       <div class="terminal-body">
-        <div><span class="comment"># Ephemeral execution: zero local binary, zero swap, zero disk footprint</span></div>
-        <div><span class="prompt">$</span> <span class="cmd">marc status --pool multi-jurisdiction</span></div>
-        <div><span class="accent">[OK]</span> Memory locked (mlockall) · Dual-Vault catalog decrypted in RAM</div>
-        <div><span class="accent">[OK]</span> Shards distributed across 4 autonomous backends (S3 · IMAP · SFTP · Git)</div>
-        <div><span class="prompt">$</span> <span class="cmd">_</span></div>
+        <div><span class="comment"># Encrypt locally, split with Reed-Solomon, spread across independent providers</span></div>
+        <div><span class="prompt">$</span> <span class="cmd">mistarcs put report.pdf /work/report.pdf --nodes s3,webdav,sftp,imap -k 2</span></div>
+        <div><span class="accent">[OK]</span> Encrypted (XChaCha20-Poly1305) · 5 fragments across 5 providers</div>
+        <div><span class="accent">[OK]</span> Any 2 of 5 providers restore it — lose the rest, keep your data</div>
+        <div><span class="prompt">$</span> <span class="cmd">mistarcs health --deep</span></div>
+        <div><span class="accent">[OK]</span> healthy · 5/5 fragments intact</div>
       </div>
     </div>
+
+    <p class="terminal-note">Concept illustration — not actual tool output yet.</p>
 
     <section class="diagrams">
       <h2 class="section-title">How it works</h2>
@@ -378,7 +65,7 @@
 
       <h2 class="section-title">Why it's different</h2>
       <figure class="diagram">
-        <img src="comparison.svg" alt="MistARCs compared to rclone, restic/borg and Tahoe-LAFS: it combines zero-knowledge encryption, erasure coding and any clouds, and adds per-file choice, disguise and a hidden index" loading="lazy" />
+        <img src="comparison.svg" alt="MistARCs compared to rclone, restic/borg, Tahoe-LAFS, Cryptomator and ShardHex: it adds per-file provider choice, jurisdiction-aware placement, cross-provider self-healing, password-only discovery and unconventional backends that no other tool has" loading="lazy" />
       </figure>
     </section>
 
@@ -392,10 +79,10 @@
       </div>
 
       <div class="card">
-        <span class="card-tag">02 // Zero-Trace Client</span>
-        <h3>Ephemeral In-Memory Core</h3>
+        <span class="card-tag">02 // Privacy Edition (Tails)</span>
+        <h3>Anti-Forensic by Edition</h3>
         <p>
-          Built in Rust for fileless RAM execution, locked memory pages, and automatic zeroization without leaving local forensic footprints.
+          On Tails the Rust client runs without installation and keeps work in RAM — the strongest anti-forensic guarantees target this edition. Elsewhere it stays private without modifying your OS.
         </p>
       </div>
 
@@ -403,10 +90,83 @@
         <span class="card-tag">03 // Resilient by Default</span>
         <h3>Censorship &amp; Outage Survival</h3>
         <p>
-          Survive provider takedowns, API throttling, and regional blocks with stateless seed recovery and plausible deniability.
+          Survive provider takedowns, API throttling, and regional blocks. Password-based recovery needs no local index; a decoy vault for plausible deniability is planned.
         </p>
       </div>
     </div>
+
+    <section class="progress" id="progress">
+      <h2 class="section-title">Build progress</h2>
+      <p class="subtitle" style="margin-bottom:0.4rem">Honest status of the open-source build. Each block is one capability — click a group for details.</p>
+      <div class="legend">
+        <span><span class="cell done"></span> working</span>
+        <span><span class="cell prog"></span> in progress</span>
+        <span><span class="cell plan"></span> planned</span>
+        <span><span class="cell issue"></span> issue</span>
+      </div>
+      <div class="grid">
+      <a class="card card-link" href="core.html">
+        <span class="frac">6/6 working</span>
+        <h3>Core engine</h3>
+        <div class="cells"><div class="cell done" title="Erasure coding (Reed-Solomon, k of n) — working"></div><div class="cell done" title="Segmenting — working"></div><div class="cell done" title="Self-healing / repair — working"></div><div class="cell done" title="Move fragments between nodes — working"></div><div class="cell done" title="Dynamic download scheduler — working"></div><div class="cell done" title="Placement by jurisdiction — working"></div></div>
+        <span class="details">Details &rarr;</span>
+      </a>
+      <a class="card card-link" href="security.html">
+        <span class="frac">7/10 working</span>
+        <h3>Security</h3>
+        <div class="cells"><div class="cell done" title="Per-file encryption (XChaCha20-Poly1305) — working"></div><div class="cell done" title="Vault (Argon2id) — working"></div><div class="cell done" title="Key slots — working"></div><div class="cell done" title="Encrypted catalog — working"></div><div class="cell done" title="Encrypted fragment headers — working"></div><div class="cell done" title="Manifest files (catalog-free restore) — working"></div><div class="cell done" title="Wandering hidden database — working"></div><div class="cell plan" title="Decoy vault (plausible deniability) — planned"></div><div class="cell plan" title="Anti-forensic RAM-only operation (Tails) — planned"></div><div class="cell plan" title="Hardware key / passkey — planned"></div></div>
+        <span class="details">Details &rarr;</span>
+      </a>
+      <a class="card card-link" href="connectors.html">
+        <span class="frac">6/12 working</span>
+        <h3>Storage connectors</h3>
+        <div class="cells"><div class="cell done" title="Local / NAS — working"></div><div class="cell done" title="S3 — working"></div><div class="cell done" title="WebDAV — working"></div><div class="cell done" title="FTP — working"></div><div class="cell done" title="SFTP — working"></div><div class="cell done" title="IMAP — working"></div><div class="cell prog" title="Telegram — in progress"></div><div class="cell prog" title="OneDrive — in progress"></div><div class="cell prog" title="Google Drive — in progress"></div><div class="cell prog" title="Dropbox — in progress"></div><div class="cell plan" title="Discord — planned"></div><div class="cell plan" title="Disguise transformers — planned"></div></div>
+        <span class="details">Details &rarr;</span>
+      </a>
+      <a class="card card-link" href="platforms.html">
+        <span class="frac">3/11 working</span>
+        <h3>Clients &amp; platforms</h3>
+        <div class="cells"><div class="cell done" title="CLI (Windows / Linux) — working"></div><div class="cell done" title="Operating modes — working"></div><div class="cell done" title="Managed policy — working"></div><div class="cell prog" title="Tor / SOCKS5 — in progress"></div><div class="cell prog" title="Linux static build — in progress"></div><div class="cell plan" title="Windows Explorer GUI — planned"></div><div class="cell plan" title="Android — planned"></div><div class="cell plan" title="iOS — planned"></div><div class="cell plan" title="macOS — planned"></div><div class="cell plan" title="Tails package — planned"></div><div class="cell plan" title="Team server — planned"></div></div>
+        <span class="details">Details &rarr;</span>
+      </a>
+      </div>
+    </section>
+
+    <section class="editions" id="editions">
+      <h2 class="section-title">Planned editions</h2>
+      <p class="subtitle" style="margin-bottom:1.3rem">Roadmap — not available yet. Every edition is open source.</p>
+      <div class="grid">
+      <div class="card ed-card">
+        <span class="card-tag">Planned</span>
+        <h3>Max Security</h3>
+        <p>Maximum anti-forensic protection on Tails.</p>
+        <ul><li><span class="k">Platform</span><span class="v">Tails</span></li><li><span class="k">Setup</span><span class="v">standalone</span></li><li><span class="k">Users</span><span class="v">single</span></li><li><span class="k">Storage</span><span class="v">all, incl. unconventional</span></li><li><span class="k">Anti-forensic</span><span class="v">maximum (Tor · RAM · decoy)</span></li><li><span class="k">Management</span><span class="v">—</span></li><li><span class="k">Encryption</span><span class="v">zero-knowledge</span></li><li><span class="k">Support</span><span class="v">community</span></li></ul>
+        <div class="price">free</div>
+      </div>
+      <div class="card ed-card">
+        <span class="card-tag">Planned</span>
+        <h3>Standard</h3>
+        <p>Everyday privacy on every OS.</p>
+        <ul><li><span class="k">Platform</span><span class="v">Win · Linux · Android · iOS</span></li><li><span class="k">Setup</span><span class="v">standalone</span></li><li><span class="k">Users</span><span class="v">single</span></li><li><span class="k">Storage</span><span class="v">all, incl. unconventional</span></li><li><span class="k">Anti-forensic</span><span class="v">best-effort, no OS changes</span></li><li><span class="k">Management</span><span class="v">—</span></li><li><span class="k">Encryption</span><span class="v">zero-knowledge</span></li><li><span class="k">Support</span><span class="v">community</span></li></ul>
+        <div class="price">free</div>
+      </div>
+      <div class="card ed-card">
+        <span class="card-tag">Planned</span>
+        <h3>Team</h3>
+        <p>Shared storage for a group, self-hosted.</p>
+        <ul><li><span class="k">Platform</span><span class="v">Win · Linux (+ mobile)</span></li><li><span class="k">Setup</span><span class="v">self-hosted server</span></li><li><span class="k">Users</span><span class="v">multi-user, shared</span></li><li><span class="k">Storage</span><span class="v">professional + consumer clouds</span></li><li><span class="k">Anti-forensic</span><span class="v">—</span></li><li><span class="k">Management</span><span class="v">central · RBAC</span></li><li><span class="k">Encryption</span><span class="v">zero-knowledge (group key)</span></li><li><span class="k">Support</span><span class="v">community</span></li></ul>
+        <div class="price">free</div>
+      </div>
+      <div class="card ed-card">
+        <span class="card-tag">Planned</span>
+        <h3>Enterprise</h3>
+        <p>Scalable, central management, support.</p>
+        <ul><li><span class="k">Platform</span><span class="v">Win · Linux (+ mobile · MDM)</span></li><li><span class="k">Setup</span><span class="v">server / cluster</span></li><li><span class="k">Users</span><span class="v">multi-user, shared</span></li><li><span class="k">Storage</span><span class="v">professional only</span></li><li><span class="k">Anti-forensic</span><span class="v">—</span></li><li><span class="k">Management</span><span class="v">central · RBAC · audit · clustering</span></li><li><span class="k">Encryption</span><span class="v">zero-knowledge (group key)</span></li><li><span class="k">Support</span><span class="v">enterprise support / SLA</span></li></ul>
+        <div class="price">paid support*</div>
+      </div>
+      </div>
+      <p class="ed-foot">* Enterprise is paid for <em>services</em> only — support, setup help and SLA, priced by the number of users. The software itself is free.</p>
+    </section>
 
     <div class="cta-box">
       <div class="cta-text">
@@ -421,7 +181,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div class="tagline">Leave no local trace. Trust no single node. — Fade into the MistARCs.</div>
+      <div class="tagline">Trust no single provider. Encrypt, spread, survive. — MistARCs.</div>
       <div>Maintained by <a href="https://it.extr3m.de" target="_blank" rel="noopener">extr3m.IT</a></div>
     </div>
   </footer>

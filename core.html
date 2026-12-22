@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MistARCs — Core engine</title>
+  <meta name="description" content="The engine that splits, distributes and restores files." />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo"><span>&gt;_</span> MistARCs</a>
+      <div class="nav-links">
+        <a href="https://github.com/MistARCs" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://it.extr3m.de" target="_blank" rel="noopener">extr3m.IT</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:3rem;">
+    <a href="index.html#progress" class="backlink">&larr; Build progress</a>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Core engine</h1>
+    <p class="subtitle">The engine that splits, distributes and restores files. &nbsp;<strong style="color:var(--text)">6/6 working.</strong></p>
+    <div style="margin-top:1.5rem;">
+      <div class="item">
+        <h3><span class="dot2 done"></span>Erasure coding (Reed-Solomon, k of n)<span class="badge-s done">working</span></h3>
+        <p>Each segment is split into n fragments; any k of them restore it. Implemented with reed-solomon-simd. You pick k and n per file — n-k nodes may fail at once.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Segmenting<span class="badge-s done">working</span></h3>
+        <p>Files are cut into segments (default 4 MB) and processed in RAM. The segment size shrinks automatically to stay within a node's maximum object size.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Self-healing / repair<span class="badge-s done">working</span></h3>
+        <p>Detects missing or corrupt fragments and recreates them from the survivors, as long as at least k remain. `repair` (presence) and `repair --deep` (reads and verifies).</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Move fragments between nodes<span class="badge-s done">working</span></h3>
+        <p>Relocates a file's fragments from one node to another, rebuilding any that can't be read directly from the remaining shards.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Dynamic download scheduler<span class="badge-s done">working</span></h3>
+        <p>Every node works in parallel; a segment is finished at the first k fragments and the rest are cancelled. Speed test, speed chart, hedging and a RAM window; slow nodes are skipped.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Placement by jurisdiction<span class="badge-s done">working</span></h3>
+        <p>When no nodes are given, chooses them so no single jurisdiction holds k fragments of a file, then by measured speed. An explicit list is checked and warns if one jurisdiction could restore the file alone.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="tagline">Trust no single provider. Encrypt, spread, survive. — MistARCs.</div>
+      <div>Maintained by <a href="https://it.extr3m.de" target="_blank" rel="noopener">extr3m.IT</a></div>
+    </div>
+  </footer>
+</body>
+</html>
