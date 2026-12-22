@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MistARCs — Storage connectors</title>
+  <meta name="description" content="Anything that can store and read data can be a backend." />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo"><span>&gt;_</span> MistARCs</a>
+      <div class="nav-links">
+        <a href="https://github.com/MistARCs" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://it.extr3m.de" target="_blank" rel="noopener">extr3m.IT</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:3rem;">
+    <a href="index.html#progress" class="backlink">&larr; Build progress</a>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Storage connectors</h1>
+    <p class="subtitle">Anything that can store and read data can be a backend. &nbsp;<strong style="color:var(--text)">6/12 working.</strong></p>
+    <div style="margin-top:1.5rem;">
+      <div class="item">
+        <h3><span class="dot2 done"></span>Local / NAS<span class="badge-s done">working</span></h3>
+        <p>A local directory, USB drive or mounted network share. Used for tests and as a real fast node.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>S3<span class="badge-s done">working</span></h3>
+        <p>Any S3-compatible object storage (AWS, Cloudflare R2, Backblaze, Hetzner, MinIO, Garage, …). Tested against a real server.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>WebDAV<span class="badge-s done">working</span></h3>
+        <p>Nextcloud, ownCloud and other WebDAV servers. Tested against a real server.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>FTP<span class="badge-s done">working</span></h3>
+        <p>Plain or FTPS endpoints. Tested against a real vsftpd server.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>SFTP<span class="badge-s done">working</span></h3>
+        <p>Any SSH/SFTP server; pure Rust, no system ssh needed, verifies the host key, works over Tor. Tested against a real OpenSSH server.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>IMAP<span class="badge-s done">working</span></h3>
+        <p>Uses any IMAP mailbox as object storage (fragments as mail attachments), without sending mail. Tested against a real Dovecot server over TLS.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 prog"></span>Telegram<span class="badge-s prog">in progress</span></h3>
+        <p>Stores fragments as bot documents in a chat. Implemented; a live test against a real bot is still pending.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 prog"></span>OneDrive<span class="badge-s prog">in progress</span></h3>
+        <p>Via OpenDAL. Implemented; needs an OAuth refresh token and a live test.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 prog"></span>Google Drive<span class="badge-s prog">in progress</span></h3>
+        <p>Via OpenDAL. Implemented; needs an OAuth refresh token and a live test.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 prog"></span>Dropbox<span class="badge-s prog">in progress</span></h3>
+        <p>Via OpenDAL. Implemented; needs an OAuth refresh token and a live test.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Discord<span class="badge-s plan">planned</span></h3>
+        <p>Planned: private channels as a fragment store.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Disguise transformers<span class="badge-s plan">planned</span></h3>
+        <p>Planned: wrap a fragment so it looks like a PNG, WAV, e-mail or PDF, for hosts that only accept certain file types.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="tagline">Trust no single provider. Encrypt, spread, survive. — MistARCs.</div>
+      <div>Maintained by <a href="https://it.extr3m.de" target="_blank" rel="noopener">extr3m.IT</a></div>
+    </div>
+  </footer>
+</body>
+</html>

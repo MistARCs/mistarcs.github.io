@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MistARCs — Clients & platforms</title>
+  <meta name="description" content="Where MistARCs runs and how it is operated. Security scales with the platform." />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo"><span>&gt;_</span> MistARCs</a>
+      <div class="nav-links">
+        <a href="https://github.com/MistARCs" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://it.extr3m.de" target="_blank" rel="noopener">extr3m.IT</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:3rem;">
+    <a href="index.html#progress" class="backlink">&larr; Build progress</a>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Clients &amp; platforms</h1>
+    <p class="subtitle">Where MistARCs runs and how it is operated. Security scales with the platform. &nbsp;<strong style="color:var(--text)">3/11 working.</strong></p>
+    <div style="margin-top:1.5rem;">
+      <div class="item">
+        <h3><span class="dot2 done"></span>CLI (Windows / Linux)<span class="badge-s done">working</span></h3>
+        <p>The command-line client: init, vault, nodes, put/get, ls/info/mv/rm, health, repair, move-fragments, export/import, db push/pull. Scriptable with --json.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Operating modes<span class="badge-s done">working</span></h3>
+        <p>privacy, single, team and enterprise, each with sensible defaults (e.g. privacy is remote-only; team/enterprise allow only professional storage).</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Managed policy<span class="badge-s done">working</span></h3>
+        <p>A system policy file (deployed by GPO, Intune, Ansible, …) can override and lock settings for managed deployments.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 prog"></span>Tor / SOCKS5<span class="badge-s prog">in progress</span></h3>
+        <p>Routes the connectors we build ourselves (IMAP, SFTP, Telegram) through a SOCKS5 proxy with per-node stream isolation. Built; the full Tor path is not yet live-tested, and OpenDAL backends can't use SOCKS.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 prog"></span>Linux static build<span class="badge-s prog">in progress</span></h3>
+        <p>Builds and runs on Linux (validated in WSL). A fully static musl build for drop-in use (e.g. on Tails) is still to come.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Windows Explorer GUI<span class="badge-s plan">planned</span></h3>
+        <p>Planned: a drive in Explorer (Cloud Files API) so you can browse your files normally. Focus on redundancy, not anti-forensics — Windows caches by design.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Android<span class="badge-s plan">planned</span></h3>
+        <p>Planned: a native Kotlin client via the Storage Access Framework, sharing the Rust core. Everyday access without modifying your phone.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>iOS<span class="badge-s plan">planned</span></h3>
+        <p>Planned: a native client with a File Provider Extension, sharing the Rust core, built with external Apple expertise.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>macOS<span class="badge-s plan">planned</span></h3>
+        <p>Planned: a native macOS client (Finder / File Provider integration) sharing the Rust core, built with external Apple expertise.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Tails package<span class="badge-s plan">planned</span></h3>
+        <p>Planned: a ready-to-run build for the Tails privacy OS — the edition with the maximum anti-forensic guarantees.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Team server<span class="badge-s plan">planned</span></h3>
+        <p>Planned: a self-hosted or SaaS server with a central database, virtual folders, users and permissions.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="tagline">Trust no single provider. Encrypt, spread, survive. — MistARCs.</div>
+      <div>Maintained by <a href="https://it.extr3m.de" target="_blank" rel="noopener">extr3m.IT</a></div>
+    </div>
+  </footer>
+</body>
+</html>

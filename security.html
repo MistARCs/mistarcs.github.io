@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MistARCs — Security</title>
+  <meta name="description" content="Zero-knowledge encryption, and the strongest anti-forensic guarantees on the Tails edition." />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo"><span>&gt;_</span> MistARCs</a>
+      <div class="nav-links">
+        <a href="https://github.com/MistARCs" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://it.extr3m.de" target="_blank" rel="noopener">extr3m.IT</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:3rem;">
+    <a href="index.html#progress" class="backlink">&larr; Build progress</a>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Security</h1>
+    <p class="subtitle">Zero-knowledge encryption, and the strongest anti-forensic guarantees on the Tails edition. &nbsp;<strong style="color:var(--text)">7/10 working.</strong></p>
+    <div style="margin-top:1.5rem;">
+      <div class="item">
+        <h3><span class="dot2 done"></span>Per-file encryption (XChaCha20-Poly1305)<span class="badge-s done">working</span></h3>
+        <p>Each segment is encrypted with a per-file random key before erasure coding, so no fragment contains plaintext. Segments are bound to their file, position, count and size — they can't be swapped, reordered or truncated unnoticed.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Vault (Argon2id)<span class="badge-s done">working</span></h3>
+        <p>Your password is run through Argon2id to unwrap a random master key stored in vault.json. Nothing secret is stored in plain text.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Key slots<span class="badge-s done">working</span></h3>
+        <p>Several passwords can open the same vault — e.g. a main password and a printed recovery passphrase. Slots can be added and removed.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Encrypted catalog<span class="badge-s done">working</span></h3>
+        <p>The virtual file system — file names and where every fragment lives — is stored encrypted on disk.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Encrypted fragment headers<span class="badge-s done">working</span></h3>
+        <p>Every fragment is self-describing but its header is encrypted and has no magic bytes, so it is indistinguishable from random data. The header carries the file's data key (itself wrapped), which allows recovery without the catalog.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Manifest files (catalog-free restore)<span class="badge-s done">working</span></h3>
+        <p>Export one file's manifest — node list plus fragment list and key — encrypted either with the vault or with its own password, to restore that file without the catalog or hand it to someone else. Import brings it back.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Wandering hidden database<span class="badge-s done">working</span></h3>
+        <p>Catalog and master key can live on the nodes themselves, found only with the master password plus a codeword, with no local file. Every write moves the database to a new location and deletes the old one.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Decoy vault (plausible deniability)<span class="badge-s plan">planned</span></h3>
+        <p>Planned, for the Tails/privacy edition: a second password opens a decoy vault, indistinguishable from the real one, so the existence of hidden data can be denied.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Anti-forensic RAM-only operation (Tails)<span class="badge-s plan">planned</span></h3>
+        <p>Planned, Tails/privacy edition only: run without installation, keep work in RAM and leave no local traces. On other systems this is not promised — Windows and mobile cache data by design.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Hardware key / passkey<span class="badge-s plan">planned</span></h3>
+        <p>Planned: a FIDO2 security key (hmac-secret) or a passkey (PRF) as an extra factor, so the password alone is not enough.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="tagline">Trust no single provider. Encrypt, spread, survive. — MistARCs.</div>
+      <div>Maintained by <a href="https://it.extr3m.de" target="_blank" rel="noopener">extr3m.IT</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,57 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-  <rect x="2" y="2" width="1036" height="496" rx="16" fill="#0d1117" stroke="#30363d"/>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 772" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="2" y="2" width="1296" height="768" rx="16" fill="#0d1117" stroke="#30363d"/>
   <text x="40" y="46" font-size="24" font-weight="700" fill="#e6edf3">Why MistARCs is different</text>
-  <text x="40" y="72" font-size="13" fill="#8b949e">Existing tools each cover part of the idea. MistARCs combines them — and adds per-file choice and disguise.</text>
-
-  <!-- highlight MistARCs column -->
-  <rect x="832" y="92" width="168" height="330" rx="10" fill="#1f6feb" fill-opacity="0.12" stroke="#58a6ff"/>
-
-  <!-- column headers -->
-  <g font-size="13" font-weight="700" text-anchor="middle">
-    <text x="430" y="116" fill="#e6edf3">rclone</text>
-    <text x="580" y="116" fill="#e6edf3">restic / borg</text>
-    <text x="730" y="116" fill="#e6edf3">Tahoe-LAFS</text>
-    <text x="916" y="116" fill="#58a6ff">MistARCs</text>
+  <text x="40" y="72" font-size="13" fill="#8b949e">Others cover parts of the idea. The lower blocks list what no other tool does — over standard, unmodified clouds.</text>
+  <rect x="1116" y="138" width="164" height="588" rx="10" fill="#1f6feb" fill-opacity="0.12" stroke="#58a6ff"/>
+  <g font-size="12.5" font-weight="700" text-anchor="middle" fill="#e6edf3">
+    <text x="381" y="120">rclone</text><text x="545" y="120">restic / borg</text><text x="708" y="120">Tahoe-LAFS</text>
+    <text x="872" y="120">Cryptomator</text><text x="1035" y="120">ShardHex</text><text x="1198" y="120" fill="#58a6ff">MistARCs</text>
   </g>
-  <line x1="40" y1="128" x2="1000" y2="128" stroke="#30363d" stroke-width="1"/>
-
-  <!-- rows -->
-  <g font-size="13">
-    <!-- row labels -->
-    <text x="56" y="162" fill="#e6edf3">Zero-knowledge encryption</text>
-    <text x="56" y="208" fill="#e6edf3">Erasure coding (k of n)</text>
-    <text x="56" y="254" fill="#e6edf3">Consumer / any clouds</text>
-    <text x="56" y="300" fill="#e6edf3">Per-file storage choice</text>
-    <text x="56" y="346" fill="#e6edf3">Disguise (steganography)</text>
-    <text x="56" y="392" fill="#e6edf3">Hidden / wandering index</text>
-  </g>
-
-  <!-- marks: columns at x 430,580,730,916 ; rows baseline y 162..392 step 46 -->
-  <g font-size="16" font-weight="700" text-anchor="middle">
-    <!-- row 1: zero-knowledge -->
-    <text x="430" y="163" fill="#3fb950">✓</text><text x="580" y="163" fill="#3fb950">✓</text><text x="730" y="163" fill="#3fb950">✓</text><text x="916" y="163" fill="#3fb950">✓</text>
-    <!-- row 2: erasure -->
-    <text x="430" y="209" fill="#6e7681">—</text><text x="580" y="209" fill="#6e7681">—</text><text x="730" y="209" fill="#3fb950">✓</text><text x="916" y="209" fill="#3fb950">✓</text>
-    <!-- row 3: any clouds -->
-    <text x="430" y="255" fill="#3fb950">✓</text><text x="580" y="255" fill="#3fb950">✓</text><text x="730" y="255" fill="#6e7681">—</text><text x="916" y="255" fill="#3fb950">✓</text>
-    <!-- row 4: per-file -->
-    <text x="430" y="301" fill="#6e7681">—</text><text x="580" y="301" fill="#6e7681">—</text><text x="730" y="301" fill="#6e7681">—</text><text x="916" y="301" fill="#3fb950">✓</text>
-    <!-- row 5: disguise -->
-    <text x="430" y="347" fill="#6e7681">—</text><text x="580" y="347" fill="#6e7681">—</text><text x="730" y="347" fill="#6e7681">—</text><text x="916" y="347" fill="#3fb950">✓</text>
-    <!-- row 6: hidden index -->
-    <text x="430" y="393" fill="#6e7681">—</text><text x="580" y="393" fill="#6e7681">—</text><text x="730" y="393" fill="#6e7681">—</text><text x="916" y="393" fill="#3fb950">✓</text>
-  </g>
-
-  <!-- row separators -->
-  <g stroke="#30363d" stroke-width="0.8">
-    <line x1="40" y1="174" x2="1000" y2="174"/>
-    <line x1="40" y1="220" x2="1000" y2="220"/>
-    <line x1="40" y1="266" x2="1000" y2="266"/>
-    <line x1="40" y1="312" x2="1000" y2="312"/>
-    <line x1="40" y1="358" x2="1000" y2="358"/>
-  </g>
-
-  <text x="40" y="452" font-size="11.5" fill="#8b949e">Tahoe-LAFS spreads data too, but over its own storage grid, not ordinary clouds. "crypt" is an optional rclone module.</text>
-  <text x="40" y="472" font-size="11.5" fill="#8b949e">Based on each tool's typical use; features evolve.</text>
+  <line x1="40" y1="132" x2="1280" y2="132" stroke="#30363d" stroke-width="1"/>
+  <text x="56" y="162" font-size="13" fill="#e6edf3">Zero-knowledge encryption</text>
+  <text x="381" y="162" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="545" y="162" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="708" y="162" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="872" y="162" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="1035" y="162" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="1198" y="162" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="56" y="202" font-size="13" fill="#e6edf3">Erasure coding (k of n)</text>
+  <text x="381" y="202" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="545" y="202" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="708" y="202" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="872" y="202" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1035" y="202" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="1198" y="202" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="56" y="242" font-size="13" fill="#e6edf3">Standard clouds, no custom server</text>
+  <text x="381" y="242" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="545" y="242" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="708" y="242" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="872" y="242" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="1035" y="242" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="1198" y="242" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="56" y="282" font-size="13" fill="#e6edf3">Open source</text>
+  <text x="381" y="282" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="545" y="282" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="708" y="282" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="872" y="282" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="1035" y="282" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1198" y="282" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <line x1="40" y1="306" x2="1280" y2="306" stroke="#30363d" stroke-width="1"/>
+  <text x="56" y="334" font-size="12" font-weight="700" fill="#58a6ff" letter-spacing="0.08em">ONLY IN MISTARCS</text>
+  <text x="56" y="366" font-size="13" fill="#e6edf3">Choose providers per file (k-of-n)</text>
+  <text x="381" y="366" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="545" y="366" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="708" y="366" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="872" y="366" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1035" y="366" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1198" y="366" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="56" y="406" font-size="13" fill="#e6edf3">Jurisdiction-aware placement</text>
+  <text x="381" y="406" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="545" y="406" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="708" y="406" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="872" y="406" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1035" y="406" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1198" y="406" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="56" y="446" font-size="13" fill="#e6edf3">Self-healing &amp; rebalancing across providers</text>
+  <text x="381" y="446" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="545" y="446" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="708" y="446" font-size="16" font-weight="700" text-anchor="middle" fill="#d29922">~</text>
+  <text x="872" y="446" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1035" y="446" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1198" y="446" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="56" y="486" font-size="13" fill="#e6edf3">No local index — password-only discovery</text>
+  <text x="381" y="486" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="545" y="486" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="708" y="486" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="872" y="486" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1035" y="486" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1198" y="486" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <text x="56" y="526" font-size="13" fill="#e6edf3">Unconventional backends (mailbox, messenger)</text>
+  <text x="381" y="526" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="545" y="526" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="708" y="526" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="872" y="526" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1035" y="526" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1198" y="526" font-size="16" font-weight="700" text-anchor="middle" fill="#3fb950">✓</text>
+  <line x1="40" y1="550" x2="1280" y2="550" stroke="#30363d" stroke-width="1"/>
+  <text x="56" y="578" font-size="12" font-weight="700" fill="#d29922" letter-spacing="0.08em">PLANNED · ONLY IN MISTARCS</text>
+  <text x="56" y="610" font-size="13" fill="#e6edf3">Censorship-resistant publishing</text>
+  <text x="381" y="610" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="545" y="610" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="708" y="610" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="872" y="610" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1035" y="610" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1198" y="610" font-size="16" font-weight="700" text-anchor="middle" fill="#d29922">◐</text>
+  <text x="56" y="650" font-size="13" fill="#e6edf3">Disguise as ordinary files (video · image · mail)</text>
+  <text x="381" y="650" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="545" y="650" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="708" y="650" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="872" y="650" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1035" y="650" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1198" y="650" font-size="16" font-weight="700" text-anchor="middle" fill="#d29922">◐</text>
+  <text x="56" y="690" font-size="13" fill="#e6edf3">Decoy vault (plausible deniability)</text>
+  <text x="381" y="690" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="545" y="690" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="708" y="690" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="872" y="690" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1035" y="690" font-size="16" font-weight="700" text-anchor="middle" fill="#6e7681">—</text>
+  <text x="1198" y="690" font-size="16" font-weight="700" text-anchor="middle" fill="#d29922">◐</text>
+  <text x="40" y="726" font-size="11.5" fill="#8b949e">✓ available · ◐ planned · ~ Tahoe-LAFS self-heals only within its own storage grid, not over standard S3/WebDAV/SFTP.</text>
+  <text x="40" y="744" font-size="11.5" fill="#8b949e">ShardHex is closed-source and Windows-focused. "crypt" is an optional rclone module. Based on each tool's typical use; features evolve.</text>
 </svg>
