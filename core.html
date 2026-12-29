@@ -21,7 +21,7 @@
   <main class="container" style="padding-top:3rem;">
     <a href="index.html#progress" class="backlink">&larr; Build progress</a>
     <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Core engine</h1>
-    <p class="subtitle">The engine that splits, distributes and restores files. &nbsp;<strong style="color:var(--text)">12/23 working.</strong> Status as of 29 Dec 2026.</p>
+    <p class="subtitle">The engine that splits, distributes and restores files. &nbsp;<strong style="color:var(--text)">15/23 working.</strong> Status as of 29 Dec 2026.</p>
     <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Working</h2>
     <div>
       <div class="item">
@@ -72,19 +72,16 @@
         <h3><span class="dot2 done"></span>Virtual file system<span class="badge-s done">working</span></h3>
         <p>Real directories in the encrypted catalog, <code>cd</code>/<code>ls</code>/<code>cp</code>/<code>mv</code>/<code>rm</code>, attributes read-only and immutable (optionally with expiry), copy-on-write between entries.</p>
       </div>
-    </div>
-    <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">In progress</h2>
-    <div>
       <div class="item">
-        <h3><span class="dot2 prog"></span>Failure domains (sites)<span class="badge-s prog">in progress</span></h3>
-        <p>A node option for the server or provider a storage runs on, so that no single site holds more fragments of a file than may be lost.</p>
+        <h3><span class="dot2 done"></span>Failure domains (sites)<span class="badge-s done">working</span></h3>
+        <p>Node option <code>site</code> for the server or provider a storage runs on: placement spreads over sites and warns when one site holds more fragments of a file than may be lost.</p>
       </div>
       <div class="item">
-        <h3><span class="dot2 prog"></span>Orphaned fragment cleanup<span class="badge-s prog">in progress</span></h3>
-        <p>Find and delete fragments on the storages that no catalog entry refers to any more (e.g. left behind on a storage that was down).</p>
+        <h3><span class="dot2 done"></span>Orphaned fragment cleanup<span class="badge-s done">working</span></h3>
+        <p><code>orphans</code> finds objects on the storages that no catalog entry refers to any more (e.g. left behind on a storage that was down) and deletes them with <code>--delete</code>; the wandering database is never touched.</p>
       </div>
       <div class="item">
-        <h3><span class="dot2 prog"></span>Separate upload and download limits<span class="badge-s prog">in progress</span></h3>
+        <h3><span class="dot2 done"></span>Separate upload and download limits<span class="badge-s done">working</span></h3>
         <p><code>node train</code> keeps one connection count for uploads and one for downloads, since providers often behave differently in each direction.</p>
       </div>
     </div>

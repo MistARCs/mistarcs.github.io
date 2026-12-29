@@ -377,6 +377,8 @@
     .ed-card li { min-height: 2.9em; align-items: center; }
     .ed-card li .v { line-height: 1.3; }
     .ed-card .price { margin-top: auto; padding-top: 0.95rem; }
+    .alpha-note { border:1px solid #f59e0b55; background:#f59e0b12; border-radius:8px; padding:0.7rem 1rem; font-size:0.88rem; color:var(--text); margin:0.8rem 0 0.4rem; }
+    .alpha-note a, .cta-text p a { color:var(--accent); }
   </style>
 </head>
 <body>
@@ -394,7 +396,7 @@
   <main class="container">
     <div class="badge">
       <span class="dot"></span>
-      In Active Development · Public Alpha v0.1 Soon
+      Public Alpha v0.1 · Work in Progress · For Testing Only
     </div>
 
     <h1>
@@ -468,6 +470,7 @@
     <section class="progress" id="progress">
       <h2 class="section-title">Build progress</h2>
       <p class="subtitle" style="margin-bottom:0.4rem">Honest status of the open-source build, as of 29 Dec 2026. Each block is one capability, grey ones are open points from the roadmap — click a group for details.</p>
+      <p class="alpha-note">Public alpha: it works and is tested against real storages, but it is meant for testing only — no external audit yet, formats may change, use throwaway data. <a href="https://github.com/MistARCs/Client/blob/main/ALPHA.md" target="_blank" rel="noopener">Known limits &rarr;</a></p>
       <div class="legend">
         <span><span class="cell done"></span> working</span>
         <span><span class="cell prog"></span> in progress</span>
@@ -476,9 +479,9 @@
       </div>
       <div class="grid">
       <a class="card card-link" href="core.html">
-        <span class="frac">12/23 working</span>
+        <span class="frac">15/23 working</span>
         <h3>Core engine</h3>
-        <div class="cells"><div class="cell done" title="Erasure coding (Reed-Solomon, k of n) — working"></div><div class="cell done" title="Segmenting — working"></div><div class="cell done" title="Self-healing / repair — working"></div><div class="cell done" title="Move fragments between nodes — working"></div><div class="cell done" title="Dynamic download scheduler — working"></div><div class="cell done" title="Placement by jurisdiction — working"></div><div class="cell done" title="Weighted placement — working"></div><div class="cell done" title="Quick check, scrubbing, read repair — working"></div><div class="cell done" title="Dead storage detection — working"></div><div class="cell done" title="One queue per storage — working"></div><div class="cell done" title="Learned connection limits — working"></div><div class="cell done" title="Virtual file system — working"></div><div class="cell prog" title="Failure domains (sites) — in progress"></div><div class="cell prog" title="Orphaned fragment cleanup — in progress"></div><div class="cell prog" title="Separate upload and download limits — in progress"></div><div class="cell plan" title="Deletion queue with background worker — planned"></div><div class="cell plan" title="Retry throttled batch requests — planned"></div><div class="cell plan" title="Deduplication on put — planned"></div><div class="cell plan" title="Trash — planned"></div><div class="cell plan" title="Versions — planned"></div><div class="cell plan" title="Resumable transfers — planned"></div><div class="cell plan" title="Optional compression — planned"></div><div class="cell plan" title="A subfolder per archive — planned"></div></div>
+        <div class="cells"><div class="cell done" title="Erasure coding (Reed-Solomon, k of n) — working"></div><div class="cell done" title="Segmenting — working"></div><div class="cell done" title="Self-healing / repair — working"></div><div class="cell done" title="Move fragments between nodes — working"></div><div class="cell done" title="Dynamic download scheduler — working"></div><div class="cell done" title="Placement by jurisdiction — working"></div><div class="cell done" title="Weighted placement — working"></div><div class="cell done" title="Quick check, scrubbing, read repair — working"></div><div class="cell done" title="Dead storage detection — working"></div><div class="cell done" title="One queue per storage — working"></div><div class="cell done" title="Learned connection limits — working"></div><div class="cell done" title="Virtual file system — working"></div><div class="cell done" title="Failure domains (sites) — working"></div><div class="cell done" title="Orphaned fragment cleanup — working"></div><div class="cell done" title="Separate upload and download limits — working"></div><div class="cell plan" title="Deletion queue with background worker — planned"></div><div class="cell plan" title="Retry throttled batch requests — planned"></div><div class="cell plan" title="Deduplication on put — planned"></div><div class="cell plan" title="Trash — planned"></div><div class="cell plan" title="Versions — planned"></div><div class="cell plan" title="Resumable transfers — planned"></div><div class="cell plan" title="Optional compression — planned"></div><div class="cell plan" title="A subfolder per archive — planned"></div></div>
         <span class="details">Details &rarr;</span>
       </a>
       <a class="card card-link" href="security.html">
@@ -541,7 +544,7 @@
     <div class="cta-box">
       <div class="cta-text">
         <h2>Follow the Architecture</h2>
-        <p>Source code, technical specifications, and public alpha releases are hosted on GitHub.</p>
+        <p>Source code and documentation are on GitHub. The public alpha is for testing only: read its <a href="https://github.com/MistARCs/Client/blob/main/ALPHA.md" target="_blank" rel="noopener">known limits</a> first.</p>
       </div>
       <a href="https://github.com/MistARCs" target="_blank" rel="noopener" class="btn">
         View on GitHub &rarr;
