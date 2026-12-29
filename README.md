@@ -6,13 +6,13 @@
 Encrypt locally, split every file with erasure coding and spread the pieces across
 storages you choose. Lose some of them, and you still get your data back.
 
-[![Status: public alpha](https://img.shields.io/badge/status-public%20alpha%20·%20for%20testing%20only-f59e0b)](https://github.com/MistARCs/Client/blob/main/ALPHA.md)
-[![Written in Rust](https://img.shields.io/badge/core-Rust-b7410e)](https://github.com/MistARCs/Client)
+[![Status: public alpha](https://img.shields.io/badge/status-public%20alpha%20·%20for%20testing%20only-f59e0b)](https://github.com/MistARCs/code/blob/main/ALPHA.md)
+[![Written in Rust](https://img.shields.io/badge/core-Rust-b7410e)](https://github.com/MistARCs/code)
 [![Project page](https://img.shields.io/badge/web-mistarcs.github.io-2ea44f)](https://mistarcs.github.io)
 
 [Project page](https://mistarcs.github.io) ·
-[Source code](https://github.com/MistARCs/Client) ·
-[Known limits](https://github.com/MistARCs/Client/blob/main/ALPHA.md) ·
+[Source code](https://github.com/MistARCs/code) ·
+[Known limits](https://github.com/MistARCs/code/blob/main/ALPHA.md) ·
 [Build progress](https://mistarcs.github.io/#progress)
 
 </div>
@@ -23,7 +23,7 @@ storages you choose. Lose some of them, and you still get your data back.
 > **Public alpha, for testing only.** MistARCs works and has been tested against
 > real storages, but there has been no external security audit, formats may still
 > change and there are no signed releases yet. Use throwaway data and keep your
-> originals elsewhere. Details: [ALPHA.md](https://github.com/MistARCs/Client/blob/main/ALPHA.md).
+> originals elsewhere. Details: [ALPHA.md](https://github.com/MistARCs/code/blob/main/ALPHA.md).
 
 ## How it works
 
@@ -62,19 +62,19 @@ The full, honest status with every open point is on the
 MistARCs is built from source for now (Rust toolchain required):
 
 ```sh
-git clone https://github.com/MistARCs/Client.git
-cd Client
+git clone https://github.com/MistARCs/code.git
+cd code
 cargo build --release -p mistarcs
 ```
 
-Then follow the [Client README](https://github.com/MistARCs/Client#readme):
+Then follow the [README of the source code](https://github.com/MistARCs/code#readme):
 `mistarcs init`, add storages with `mistarcs account add <kind>`, and
 `mistarcs put` / `mistarcs get`.
 
 ## Feedback
 
 Issues and test reports are welcome on
-[GitHub](https://github.com/MistARCs/Client/issues). Please include
+[GitHub](https://github.com/MistARCs/code/issues). Please include
 `mistarcs version` and the storage kinds involved, and never post passwords,
 tokens, codewords or `vault.json`.
 
@@ -82,7 +82,7 @@ tokens, codewords or `vault.json`.
 
 This repository holds the project page at
 [mistarcs.github.io](https://mistarcs.github.io) (static HTML, served by GitHub
-Pages). The software lives in [MistARCs/Client](https://github.com/MistARCs/Client).
+Pages). The software lives in [MistARCs/code](https://github.com/MistARCs/code).
 
 ---
 
