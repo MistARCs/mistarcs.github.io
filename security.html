@@ -21,11 +21,12 @@
   <main class="container" style="padding-top:3rem;">
     <a href="index.html#progress" class="backlink">&larr; Build progress</a>
     <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Security</h1>
-    <p class="subtitle">Zero-knowledge encryption, and the strongest anti-forensic guarantees on the Tails edition. &nbsp;<strong style="color:var(--text)">7/10 working.</strong></p>
-    <div style="margin-top:1.5rem;">
+    <p class="subtitle">Zero-knowledge encryption, and the strongest anti-forensic guarantees on the Tails edition. &nbsp;<strong style="color:var(--text)">10/20 working.</strong> Status as of 29 Dec 2026.</p>
+    <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Working</h2>
+    <div>
       <div class="item">
         <h3><span class="dot2 done"></span>Per-file encryption (XChaCha20-Poly1305)<span class="badge-s done">working</span></h3>
-        <p>Each segment is encrypted with a per-file random key before erasure coding, so no fragment contains plaintext. Segments are bound to their file, position, count and size — they can't be swapped, reordered or truncated unnoticed.</p>
+        <p>Each segment is encrypted with a per-file random key before erasure coding, so no fragment contains plaintext. Segments are bound to their file, position, count and size — they can&#x27;t be swapped, reordered or truncated unnoticed.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Vault (Argon2id)<span class="badge-s done">working</span></h3>
@@ -41,27 +42,70 @@
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Encrypted fragment headers<span class="badge-s done">working</span></h3>
-        <p>Every fragment is self-describing but its header is encrypted and has no magic bytes, so it is indistinguishable from random data. The header carries the file's data key (itself wrapped), which allows recovery without the catalog.</p>
+        <p>Every fragment is self-describing but its header is encrypted and has no magic bytes, so it is indistinguishable from random data. The header carries the file&#x27;s data key (itself wrapped), which allows recovery without the catalog.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Manifest files (catalog-free restore)<span class="badge-s done">working</span></h3>
-        <p>Export one file's manifest — node list plus fragment list and key — encrypted either with the vault or with its own password, to restore that file without the catalog or hand it to someone else. Import brings it back.</p>
+        <p>Export one file&#x27;s manifest — node list plus fragment list and key — encrypted either with the vault or with its own password, to restore that file without the catalog or hand it to someone else. Import brings it back.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Wandering hidden database<span class="badge-s done">working</span></h3>
         <p>Catalog and master key can live on the nodes themselves, found only with the master password plus a codeword, with no local file. Every write moves the database to a new location and deletes the old one.</p>
       </div>
       <div class="item">
-        <h3><span class="dot2 plan"></span>Decoy vault (plausible deniability)<span class="badge-s plan">planned</span></h3>
-        <p>Planned, for the Tails/privacy edition: a second password opens a decoy vault, indistinguishable from the real one, so the existence of hidden data can be denied.</p>
+        <h3><span class="dot2 done"></span>Hardware key for the database (YubiKey)<span class="badge-s done">working</span></h3>
+        <p>A YubiKey (OATH with touch, or OTP slot) as second factor for the wandering database, on Windows and macOS, as a security provider plugin.</p>
       </div>
       <div class="item">
-        <h3><span class="dot2 plan"></span>Anti-forensic RAM-only operation (Tails)<span class="badge-s plan">planned</span></h3>
-        <p>Planned, Tails/privacy edition only: run without installation, keep work in RAM and leave no local traces. On other systems this is not promised — Windows and mobile cache data by design.</p>
+        <h3><span class="dot2 done"></span>TPM unlock aid<span class="badge-s done">working</span></h3>
+        <p>Seals the second factor with the PC&#x27;s TPM (Windows and Linux), so it is not asked every time; refused in privacy mode.</p>
       </div>
       <div class="item">
-        <h3><span class="dot2 plan"></span>Hardware key / passkey<span class="badge-s plan">planned</span></h3>
-        <p>Planned: a FIDO2 security key (hmac-secret) or a passkey (PRF) as an extra factor, so the password alone is not enough.</p>
+        <h3><span class="dot2 done"></span>Credentials in the encrypted vault<span class="badge-s done">working</span></h3>
+        <p><code>account add</code> stores storage credentials encrypted, driven by the plugin&#x27;s description, with device-code sign-in for cloud accounts.</p>
+      </div>
+    </div>
+    <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Open (roadmap)</h2>
+    <div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>YubiKey on Linux and Tails<span class="badge-s plan">open</span></h3>
+        <p>Smart card access on Linux and in the static Tails build; today only the backup secret works there.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>OATH password on the YubiKey<span class="badge-s plan">open</span></h3>
+        <p>Support YubiKeys whose Authenticator is protected by a password.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Decoy vault (plausible deniability)<span class="badge-s plan">open</span></h3>
+        <p>For the Tails/privacy edition: a second password opens a decoy vault, indistinguishable from the real one, so the existence of hidden data can be denied.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Containers in privacy mode<span class="badge-s plan">open</span></h3>
+        <p>Every stored segment a uniform, padded container holding pieces of many files, each encrypted with its own file&#x27;s key.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Chaff and padding<span class="badge-s plan">open</span></h3>
+        <p>Filler fragments and fixed size classes, so unreferenced fragments are normal and file sizes do not show.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Anti-forensic RAM-only operation (Tails)<span class="badge-s plan">open</span></h3>
+        <p>Tails/privacy edition only: run without installation, keep work in RAM and leave no local traces. On other systems this is not promised — Windows and mobile cache data by design.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Passkey / FIDO2 key<span class="badge-s plan">open</span></h3>
+        <p>A FIDO2 security key (hmac-secret) or a passkey (PRF) as an extra vault factor.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Encrypted node file<span class="badge-s plan">open</span></h3>
+        <p>Storages and their credentials in one encrypted file; in the privacy edition held in RAM only.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Per-node TLS trust<span class="badge-s plan">open</span></h3>
+        <p>An explicit CA file or a pinned certificate for self-hosted servers.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>External security audit<span class="badge-s plan">open</span></h3>
+        <p>An independent security and crypto review before any high-risk real-world use.</p>
       </div>
     </div>
   </main>

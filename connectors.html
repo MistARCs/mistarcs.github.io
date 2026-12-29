@@ -21,8 +21,9 @@
   <main class="container" style="padding-top:3rem;">
     <a href="index.html#progress" class="backlink">&larr; Build progress</a>
     <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Storage connectors</h1>
-    <p class="subtitle">Anything that can store and read data can be a backend. &nbsp;<strong style="color:var(--text)">6/12 working.</strong></p>
-    <div style="margin-top:1.5rem;">
+    <p class="subtitle">Anything that can store and read data can be a backend. Every connector is a plugin. &nbsp;<strong style="color:var(--text)">9/17 working.</strong> Status as of 29 Dec 2026.</p>
+    <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Working</h2>
+    <div>
       <div class="item">
         <h3><span class="dot2 done"></span>Local / NAS<span class="badge-s done">working</span></h3>
         <p>A local directory, USB drive or mounted network share. Used for tests and as a real fast node.</p>
@@ -37,7 +38,7 @@
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>FTP<span class="badge-s done">working</span></h3>
-        <p>Plain or FTPS endpoints. Tested against a real vsftpd server.</p>
+        <p>Plain or FTPS endpoints, also through a SOCKS proxy. Tested against a real vsftpd server.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>SFTP<span class="badge-s done">working</span></h3>
@@ -45,31 +46,57 @@
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>IMAP<span class="badge-s done">working</span></h3>
-        <p>Uses any IMAP mailbox as object storage (fragments as mail attachments), without sending mail. Tested against a real Dovecot server over TLS.</p>
+        <p>Uses any IMAP mailbox as object storage (fragments as mail attachments), without sending mail; batch deletion. Tested against a real Dovecot server over TLS.</p>
       </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>SMB<span class="badge-s done">working</span></h3>
+        <p>Own SMB 3.1.1 client (signing and encryption), no mount, runs as WASM and through Tor: Samba, NAS or a Hetzner Storage Box. Live-tested.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>OneDrive<span class="badge-s done">working</span></h3>
+        <p>Microsoft Graph with the MistARCs app registration, batch deletion. Live-tested with a real account.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Google Drive<span class="badge-s done">working</span></h3>
+        <p>Drive API, keeps file ids in the catalog (no lookups), batch deletion. Live-tested with a real account.</p>
+      </div>
+    </div>
+    <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">In progress</h2>
+    <div>
       <div class="item">
         <h3><span class="dot2 prog"></span>Telegram<span class="badge-s prog">in progress</span></h3>
         <p>Stores fragments as bot documents in a chat. Implemented; a live test against a real bot is still pending.</p>
       </div>
       <div class="item">
-        <h3><span class="dot2 prog"></span>OneDrive<span class="badge-s prog">in progress</span></h3>
-        <p>Via OpenDAL. Implemented; needs an OAuth refresh token and a live test.</p>
-      </div>
-      <div class="item">
-        <h3><span class="dot2 prog"></span>Google Drive<span class="badge-s prog">in progress</span></h3>
-        <p>Via OpenDAL. Implemented; needs an OAuth refresh token and a live test.</p>
-      </div>
-      <div class="item">
         <h3><span class="dot2 prog"></span>Dropbox<span class="badge-s prog">in progress</span></h3>
-        <p>Via OpenDAL. Implemented; needs an OAuth refresh token and a live test.</p>
+        <p>Implemented as a plugin; a live test with a real account is still pending.</p>
       </div>
       <div class="item">
-        <h3><span class="dot2 plan"></span>Discord<span class="badge-s plan">planned</span></h3>
-        <p>Planned: private channels as a fragment store.</p>
+        <h3><span class="dot2 prog"></span>Disguise transformers<span class="badge-s prog">in progress</span></h3>
+        <p>Proof of concept: fragments encoded as a valid video with sound, for storage that keeps files unchanged. PNG, WAV, e-mail and PDF disguises are planned.</p>
+      </div>
+    </div>
+    <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Open (roadmap)</h2>
+    <div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>IMAP with OAuth (XOAUTH2)<span class="badge-s plan">open</span></h3>
+        <p>Outlook.com and Microsoft 365 no longer accept passwords for IMAP.</p>
       </div>
       <div class="item">
-        <h3><span class="dot2 plan"></span>Disguise transformers<span class="badge-s plan">planned</span></h3>
-        <p>Planned: wrap a fragment so it looks like a PNG, WAV, e-mail or PDF, for hosts that only accept certain file types.</p>
+        <h3><span class="dot2 plan"></span>App registrations for Google and Dropbox<span class="badge-s plan">open</span></h3>
+        <p>Verified apps so anyone can sign in without their own developer project; Microsoft publisher verification.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Batch deletion for S3 and Dropbox<span class="badge-s plan">open</span></h3>
+        <p>DeleteObjects and delete_batch, as already done for Google Drive, OneDrive and IMAP.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Trash or permanent delete<span class="badge-s plan">open</span></h3>
+        <p>Choose per storage whether deleted fragments go to the provider&#x27;s trash (still counts against the quota) or are removed for good.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Discord<span class="badge-s plan">open</span></h3>
+        <p>Private channels as a fragment store.</p>
       </div>
     </div>
   </main>

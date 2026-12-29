@@ -21,23 +21,24 @@
   <main class="container" style="padding-top:3rem;">
     <a href="index.html#progress" class="backlink">&larr; Build progress</a>
     <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Core engine</h1>
-    <p class="subtitle">The engine that splits, distributes and restores files. &nbsp;<strong style="color:var(--text)">6/6 working.</strong></p>
-    <div style="margin-top:1.5rem;">
+    <p class="subtitle">The engine that splits, distributes and restores files. &nbsp;<strong style="color:var(--text)">12/23 working.</strong> Status as of 29 Dec 2026.</p>
+    <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Working</h2>
+    <div>
       <div class="item">
         <h3><span class="dot2 done"></span>Erasure coding (Reed-Solomon, k of n)<span class="badge-s done">working</span></h3>
         <p>Each segment is split into n fragments; any k of them restore it. Implemented with reed-solomon-simd. You pick k and n per file — n-k nodes may fail at once.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Segmenting<span class="badge-s done">working</span></h3>
-        <p>Files are cut into segments (default 4 MB) and processed in RAM. The segment size shrinks automatically to stay within a node's maximum object size.</p>
+        <p>Files are cut into segments (default 4 MB) and processed in RAM. The segment size shrinks automatically to stay within a node&#x27;s maximum object size.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Self-healing / repair<span class="badge-s done">working</span></h3>
-        <p>Detects missing or corrupt fragments and recreates them from the survivors, as long as at least k remain. `repair` (presence) and `repair --deep` (reads and verifies).</p>
+        <p>Detects missing or corrupt fragments and recreates them from the survivors, as long as at least k remain. <code>repair</code> checks with one listing per storage, <code>repair --deep</code> reads and verifies every fragment; <code>repair --replace dead=new</code> moves a dead storage&#x27;s fragments elsewhere.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Move fragments between nodes<span class="badge-s done">working</span></h3>
-        <p>Relocates a file's fragments from one node to another, rebuilding any that can't be read directly from the remaining shards.</p>
+        <p>Relocates a file&#x27;s fragments from one node to another, rebuilding any that can&#x27;t be read directly from the remaining shards.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Dynamic download scheduler<span class="badge-s done">working</span></h3>
@@ -46,6 +47,80 @@
       <div class="item">
         <h3><span class="dot2 done"></span>Placement by jurisdiction<span class="badge-s done">working</span></h3>
         <p>When no nodes are given, chooses them so no single jurisdiction holds k fragments of a file, then by measured speed. An explicit list is checked and warns if one jurisdiction could restore the file alone.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Weighted placement<span class="badge-s done">working</span></h3>
+        <p><code>put --shards N</code>: strong nodes can hold several fragments (by weight or measured speed), capped at n-k per node and jurisdiction.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Quick check, scrubbing, read repair<span class="badge-s done">working</span></h3>
+        <p><code>health --quick</code> asks each storage for one listing instead of one request per fragment; <code>scan</code> checks files least-recently-scanned first and resumes; <code>get --repair</code> heals what a download found broken.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Dead storage detection<span class="badge-s done">working</span></h3>
+        <p>A storage that does not answer is marked down in the database and reported once; its fragments are left out without asking it again, and it is retried every few minutes until it answers.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>One queue per storage<span class="badge-s done">working</span></h3>
+        <p>Uploads, downloads and deletes run with one queue per storage, so no storage waits for another; uploads follow a work plan with encoded segments shared in RAM; live table per storage; batch deletion where the provider supports it.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Learned connection limits<span class="badge-s done">working</span></h3>
+        <p><code>node train</code> raises the parallel connections per storage step by step until throughput stops growing or the provider throttles, and keeps the value in the database.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Virtual file system<span class="badge-s done">working</span></h3>
+        <p>Real directories in the encrypted catalog, <code>cd</code>/<code>ls</code>/<code>cp</code>/<code>mv</code>/<code>rm</code>, attributes read-only and immutable (optionally with expiry), copy-on-write between entries.</p>
+      </div>
+    </div>
+    <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">In progress</h2>
+    <div>
+      <div class="item">
+        <h3><span class="dot2 prog"></span>Failure domains (sites)<span class="badge-s prog">in progress</span></h3>
+        <p>A node option for the server or provider a storage runs on, so that no single site holds more fragments of a file than may be lost.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 prog"></span>Orphaned fragment cleanup<span class="badge-s prog">in progress</span></h3>
+        <p>Find and delete fragments on the storages that no catalog entry refers to any more (e.g. left behind on a storage that was down).</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 prog"></span>Separate upload and download limits<span class="badge-s prog">in progress</span></h3>
+        <p><code>node train</code> keeps one connection count for uploads and one for downloads, since providers often behave differently in each direction.</p>
+      </div>
+    </div>
+    <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Open (roadmap)</h2>
+    <div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Deletion queue with background worker<span class="badge-s plan">open</span></h3>
+        <p><code>rm</code> records the fragments and returns at once; a worker deletes them and strikes each only after it is gone, so an unreachable storage leaves no garbage.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Retry throttled batch requests<span class="badge-s plan">open</span></h3>
+        <p>Collect batch parts a provider throttled and send them again after its retry-after, as Microsoft and Google recommend.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Deduplication on put<span class="badge-s plan">open</span></h3>
+        <p>Standard mode: the same content (BLAKE3 hash and size) gives only a new entry, no upload; only within one catalog. Not in privacy mode.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Trash<span class="badge-s plan">open</span></h3>
+        <p>Optional: <code>rm</code> moves to a trash folder that is purged after a set number of days; immutable files never land there.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Versions<span class="badge-s plan">open</span></h3>
+        <p>Standard mode: content-defined chunking, a new version uploads only changed segments.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Resumable transfers<span class="badge-s plan">open</span></h3>
+        <p>Resume an upload or download after a crash.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>Optional compression<span class="badge-s plan">open</span></h3>
+        <p>zstd per segment before encryption, chosen per folder or file.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 plan"></span>A subfolder per archive<span class="badge-s plan">open</span></h3>
+        <p>Deleting a whole folder is one request on Google Drive and OneDrive.</p>
       </div>
     </div>
   </main>
