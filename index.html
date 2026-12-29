@@ -333,6 +333,50 @@
       color: var(--accent);
       border-bottom-color: var(--accent);
     }
+
+    /* build progress and planned editions */
+    .progress { margin-bottom: 3.5rem; }
+    .legend { display:flex; gap:1.2rem; flex-wrap:wrap; margin:0.6rem 0 1.5rem; font-family:var(--mono); font-size:0.76rem; color:var(--muted); }
+    .legend span { display:inline-flex; align-items:center; gap:0.4rem; }
+    .card-link { text-decoration:none; color:inherit; display:block; }
+    .card-link:hover h3 { color:var(--accent); }
+    .card .frac { font-family:var(--mono); font-size:0.75rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.06em; display:block; margin-bottom:0.5rem; }
+    .cells { display:flex; flex-wrap:wrap; gap:3px; margin-top:0.9rem; }
+    .cell { width:16px; height:16px; border-radius:2px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), inset 1px 1px 0 rgba(255,255,255,0.10), inset -1px -1px 0 rgba(0,0,0,0.35); }
+    .cell.done  { background:var(--green); }
+    .cell.prog  { background:#f59e0b; }
+    .cell.plan  { background:#28323f; }
+    .cell.issue { background:#ef4444; }
+    .details { display:inline-block; margin-top:0.9rem; font-family:var(--mono); font-size:0.78rem; color:var(--accent); }
+    .badge-s.done { color:var(--green); }
+    .badge-s.prog { color:#f59e0b; }
+    .badge-s.plan { color:var(--muted); }
+    .dot2.done{ background:var(--green); }
+    .dot2.prog{ background:#f59e0b; }
+    .dot2.plan{ background:#28323f; }
+    .editions { margin-bottom:3.5rem; }
+    .ed-card .card-tag { color:var(--muted); }
+    .ed-card > p { color:var(--muted); font-size:0.9rem; margin-bottom:0.2rem; }
+    .ed-card ul { list-style:none; margin:0.8rem 0 0; padding:0; }
+    .ed-card li { display:flex; justify-content:space-between; gap:0.8rem; font-size:0.84rem; padding:0.32rem 0; border-top:1px solid var(--border); }
+    .ed-card li .k { color:var(--muted); white-space:nowrap; }
+    .ed-card li .v { color:var(--text); text-align:right; }
+    .ed-card .price { margin-top:0.95rem; font-family:var(--mono); font-weight:700; color:var(--accent); }
+    .progress .grid, .editions .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 820px) {
+          .progress .grid, .editions .grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+        }
+    @media (max-width: 460px) {
+          .progress .grid, .editions .grid {grid-template-columns: 1fr;}
+        }
+    .ed-foot { font-size:0.8rem; color:var(--muted); margin-top:1.2rem; }
+    .ed-foot em { font-style:italic; color:var(--text); }
+    .ed-card { display:flex; flex-direction:column; }
+    .ed-card > p { min-height: 3.3em; }
+    .ed-card ul { flex: 0 0 auto; }
+    .ed-card li { min-height: 2.9em; align-items: center; }
+    .ed-card li .v { line-height: 1.3; }
+    .ed-card .price { margin-top: auto; padding-top: 0.95rem; }
   </style>
 </head>
 <body>
@@ -420,6 +464,79 @@
         </p>
       </div>
     </div>
+
+    <section class="progress" id="progress">
+      <h2 class="section-title">Build progress</h2>
+      <p class="subtitle" style="margin-bottom:0.4rem">Honest status of the open-source build. Each block is one capability — click a group for details.</p>
+      <div class="legend">
+        <span><span class="cell done"></span> working</span>
+        <span><span class="cell prog"></span> in progress</span>
+        <span><span class="cell plan"></span> planned</span>
+        <span><span class="cell issue"></span> issue</span>
+      </div>
+      <div class="grid">
+      <a class="card card-link" href="core.html">
+        <span class="frac">6/6 working</span>
+        <h3>Core engine</h3>
+        <div class="cells"><div class="cell done" title="Erasure coding (Reed-Solomon, k of n) — working"></div><div class="cell done" title="Segmenting — working"></div><div class="cell done" title="Self-healing / repair — working"></div><div class="cell done" title="Move fragments between nodes — working"></div><div class="cell done" title="Dynamic download scheduler — working"></div><div class="cell done" title="Placement by jurisdiction — working"></div></div>
+        <span class="details">Details &rarr;</span>
+      </a>
+      <a class="card card-link" href="security.html">
+        <span class="frac">7/10 working</span>
+        <h3>Security</h3>
+        <div class="cells"><div class="cell done" title="Per-file encryption (XChaCha20-Poly1305) — working"></div><div class="cell done" title="Vault (Argon2id) — working"></div><div class="cell done" title="Key slots — working"></div><div class="cell done" title="Encrypted catalog — working"></div><div class="cell done" title="Encrypted fragment headers — working"></div><div class="cell done" title="Manifest files (catalog-free restore) — working"></div><div class="cell done" title="Wandering hidden database — working"></div><div class="cell plan" title="Decoy vault (plausible deniability) — planned"></div><div class="cell plan" title="Anti-forensic RAM-only operation (Tails) — planned"></div><div class="cell plan" title="Hardware key / passkey — planned"></div></div>
+        <span class="details">Details &rarr;</span>
+      </a>
+      <a class="card card-link" href="connectors.html">
+        <span class="frac">6/12 working</span>
+        <h3>Storage connectors</h3>
+        <div class="cells"><div class="cell done" title="Local / NAS — working"></div><div class="cell done" title="S3 — working"></div><div class="cell done" title="WebDAV — working"></div><div class="cell done" title="FTP — working"></div><div class="cell done" title="SFTP — working"></div><div class="cell done" title="IMAP — working"></div><div class="cell prog" title="Telegram — in progress"></div><div class="cell prog" title="OneDrive — in progress"></div><div class="cell prog" title="Google Drive — in progress"></div><div class="cell prog" title="Dropbox — in progress"></div><div class="cell plan" title="Discord — planned"></div><div class="cell plan" title="Disguise transformers — planned"></div></div>
+        <span class="details">Details &rarr;</span>
+      </a>
+      <a class="card card-link" href="platforms.html">
+        <span class="frac">3/11 working</span>
+        <h3>Clients &amp; platforms</h3>
+        <div class="cells"><div class="cell done" title="CLI (Windows / Linux) — working"></div><div class="cell done" title="Operating modes — working"></div><div class="cell done" title="Managed policy — working"></div><div class="cell prog" title="Tor / SOCKS5 — in progress"></div><div class="cell prog" title="Linux static build — in progress"></div><div class="cell plan" title="Windows Explorer GUI — planned"></div><div class="cell plan" title="Android — planned"></div><div class="cell plan" title="iOS — planned"></div><div class="cell plan" title="macOS — planned"></div><div class="cell plan" title="Tails package — planned"></div><div class="cell plan" title="Team server — planned"></div></div>
+        <span class="details">Details &rarr;</span>
+      </a>
+      </div>
+    </section>
+
+    <section class="editions" id="editions">
+      <h2 class="section-title">Planned editions</h2>
+      <p class="subtitle" style="margin-bottom:1.3rem">Roadmap — not available yet. Every edition is open source.</p>
+      <div class="grid">
+      <div class="card ed-card">
+        <span class="card-tag">Planned</span>
+        <h3>Max Security</h3>
+        <p>Maximum anti-forensic protection on Tails.</p>
+        <ul><li><span class="k">Platform</span><span class="v">Tails</span></li><li><span class="k">Setup</span><span class="v">standalone</span></li><li><span class="k">Users</span><span class="v">single</span></li><li><span class="k">Storage</span><span class="v">all, incl. unconventional</span></li><li><span class="k">Anti-forensic</span><span class="v">maximum (Tor · RAM · decoy)</span></li><li><span class="k">Management</span><span class="v">—</span></li><li><span class="k">Encryption</span><span class="v">zero-knowledge</span></li><li><span class="k">Support</span><span class="v">community</span></li></ul>
+        <div class="price">free</div>
+      </div>
+      <div class="card ed-card">
+        <span class="card-tag">Planned</span>
+        <h3>Standard</h3>
+        <p>Everyday privacy on every OS.</p>
+        <ul><li><span class="k">Platform</span><span class="v">Win · Linux · Android · iOS</span></li><li><span class="k">Setup</span><span class="v">standalone</span></li><li><span class="k">Users</span><span class="v">single</span></li><li><span class="k">Storage</span><span class="v">all, incl. unconventional</span></li><li><span class="k">Anti-forensic</span><span class="v">best-effort, no OS changes</span></li><li><span class="k">Management</span><span class="v">—</span></li><li><span class="k">Encryption</span><span class="v">zero-knowledge</span></li><li><span class="k">Support</span><span class="v">community</span></li></ul>
+        <div class="price">free</div>
+      </div>
+      <div class="card ed-card">
+        <span class="card-tag">Planned</span>
+        <h3>Team</h3>
+        <p>Shared storage for a group, self-hosted.</p>
+        <ul><li><span class="k">Platform</span><span class="v">Win · Linux (+ mobile)</span></li><li><span class="k">Setup</span><span class="v">self-hosted server</span></li><li><span class="k">Users</span><span class="v">multi-user, shared</span></li><li><span class="k">Storage</span><span class="v">professional + consumer clouds</span></li><li><span class="k">Anti-forensic</span><span class="v">—</span></li><li><span class="k">Management</span><span class="v">central · RBAC</span></li><li><span class="k">Encryption</span><span class="v">zero-knowledge (group key)</span></li><li><span class="k">Support</span><span class="v">community</span></li></ul>
+        <div class="price">free</div>
+      </div>
+      <div class="card ed-card">
+        <span class="card-tag">Planned</span>
+        <h3>Enterprise</h3>
+        <p>Scalable, central management, support.</p>
+        <ul><li><span class="k">Platform</span><span class="v">Win · Linux (+ mobile · MDM)</span></li><li><span class="k">Setup</span><span class="v">server / cluster</span></li><li><span class="k">Users</span><span class="v">multi-user, shared</span></li><li><span class="k">Storage</span><span class="v">professional only</span></li><li><span class="k">Anti-forensic</span><span class="v">—</span></li><li><span class="k">Management</span><span class="v">central · RBAC · audit · clustering</span></li><li><span class="k">Encryption</span><span class="v">zero-knowledge (group key)</span></li><li><span class="k">Support</span><span class="v">enterprise support / SLA</span></li></ul>
+        <div class="price">paid support*</div>
+      </div>
+      </div>
+      <p class="ed-foot">* Enterprise is paid for <em>services</em> only — support, setup help and SLA, priced by the number of users. The software itself is free.</p>
+    </section>
 
     <div class="cta-box">
       <div class="cta-text">
