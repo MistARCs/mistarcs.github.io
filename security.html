@@ -21,7 +21,7 @@
   <main class="container" style="padding-top:3rem;">
     <a href="index.html#progress" class="backlink">&larr; Build progress</a>
     <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Security</h1>
-    <p class="subtitle">Zero-knowledge encryption, and the strongest anti-forensic guarantees on the Tails edition. &nbsp;<strong style="color:var(--text)">10/20 working.</strong> Status as of 29 Dec 2026.</p>
+    <p class="subtitle">Zero-knowledge encryption, and the strongest anti-forensic guarantees on the Tails edition. &nbsp;<strong style="color:var(--text)">17/22 working.</strong> Status as of 2 Jan 2027.</p>
     <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Working</h2>
     <div>
       <div class="item">
@@ -30,7 +30,7 @@
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Vault (Argon2id)<span class="badge-s done">working</span></h3>
-        <p>Your password is run through Argon2id to unwrap a random master key stored in vault.json. Nothing secret is stored in plain text.</p>
+        <p>Your password is run through Argon2id to unwrap a random master key. Nothing secret is stored in plain text.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Key slots<span class="badge-s done">working</span></h3>
@@ -42,7 +42,7 @@
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Encrypted fragment headers<span class="badge-s done">working</span></h3>
-        <p>Every fragment is self-describing but its header is encrypted and has no magic bytes, so it is indistinguishable from random data. The header carries the file&#x27;s data key (itself wrapped), which allows recovery without the catalog.</p>
+        <p>Every fragment&#x27;s header is encrypted and has no magic bytes, so it is indistinguishable from random data. In privacy mode the file&#x27;s data key is kept only in the encrypted catalog, so removing a file makes its fragments unreadable at once.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Manifest files (catalog-free restore)<span class="badge-s done">working</span></h3>
@@ -54,7 +54,7 @@
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Hardware key for the database (YubiKey)<span class="badge-s done">working</span></h3>
-        <p>A YubiKey (OATH with touch, or OTP slot) as second factor for the wandering database, on Windows and macOS, as a security provider plugin.</p>
+        <p>A YubiKey (OATH with touch, or OTP slot) as second factor for the database, as a security provider plugin.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>TPM unlock aid<span class="badge-s done">working</span></h3>
@@ -64,28 +64,40 @@
         <h3><span class="dot2 done"></span>Credentials in the encrypted vault<span class="badge-s done">working</span></h3>
         <p><code>account add</code> stores storage credentials encrypted, driven by the plugin&#x27;s description, with device-code sign-in for cloud accounts.</p>
       </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>YubiKey on Linux and Tails<span class="badge-s done">working</span></h3>
+        <p>The static build talks to pcscd itself, no extra library needed. Checked in Tails with a YubiKey 5: OATH with touch and the OTP slots.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Decoy vault (plausible deniability)<span class="badge-s done">working</span></h3>
+        <p>Privacy mode: a second password and codeword open a complete, harmless decoy database on the same stick file. Every stick file has two slots of equal size, so it does not show whether a second database exists.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Containers in privacy mode<span class="badge-s done">working</span></h3>
+        <p>A storage keeps only objects of one size: containers of 2 MiB holding the fragments of many files, padded with random bytes, so file sizes and fragment borders do not show.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Chaff and padding<span class="badge-s done">working</span></h3>
+        <p>Privacy mode: decoy containers among the real ones, so unreferenced objects on a storage are normal; the database is padded to the container size.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Encrypted stick file<span class="badge-s done">working</span></h3>
+        <p>Privacy mode: storages, credentials, settings and, while you work, the database in one encrypted file on a USB stick; opened with the master password and the second factor.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Database mirrored on the storages<span class="badge-s done">working</span></h3>
+        <p>The database (master key and catalog) is written to your storages after every change. On a new computer the master password, the second factor and your storage accounts bring everything back; no backup of a local file needed.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>File plaintext only in locked worker processes<span class="badge-s done">working</span></h3>
+        <p>Reading, encrypting, decrypting and writing file data happen in separate worker processes whose memory is locked, in every mode; the main process only ever sees ciphertext.</p>
+      </div>
     </div>
     <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Open (roadmap)</h2>
     <div>
       <div class="item">
-        <h3><span class="dot2 plan"></span>YubiKey on Linux and Tails<span class="badge-s plan">open</span></h3>
-        <p>Smart card access on Linux and in the static Tails build; today only the backup secret works there.</p>
-      </div>
-      <div class="item">
         <h3><span class="dot2 plan"></span>OATH password on the YubiKey<span class="badge-s plan">open</span></h3>
         <p>Support YubiKeys whose Authenticator is protected by a password.</p>
-      </div>
-      <div class="item">
-        <h3><span class="dot2 plan"></span>Decoy vault (plausible deniability)<span class="badge-s plan">open</span></h3>
-        <p>For the Tails/privacy edition: a second password opens a decoy vault, indistinguishable from the real one, so the existence of hidden data can be denied.</p>
-      </div>
-      <div class="item">
-        <h3><span class="dot2 plan"></span>Containers in privacy mode<span class="badge-s plan">open</span></h3>
-        <p>Every stored segment a uniform, padded container holding pieces of many files, each encrypted with its own file&#x27;s key.</p>
-      </div>
-      <div class="item">
-        <h3><span class="dot2 plan"></span>Chaff and padding<span class="badge-s plan">open</span></h3>
-        <p>Filler fragments and fixed size classes, so unreferenced fragments are normal and file sizes do not show.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 plan"></span>Anti-forensic RAM-only operation (Tails)<span class="badge-s plan">open</span></h3>
@@ -96,12 +108,8 @@
         <p>A FIDO2 security key (hmac-secret) or a passkey (PRF) as an extra vault factor.</p>
       </div>
       <div class="item">
-        <h3><span class="dot2 plan"></span>Encrypted node file<span class="badge-s plan">open</span></h3>
-        <p>Storages and their credentials in one encrypted file; in the privacy edition held in RAM only.</p>
-      </div>
-      <div class="item">
         <h3><span class="dot2 plan"></span>Per-node TLS trust<span class="badge-s plan">open</span></h3>
-        <p>An explicit CA file or a pinned certificate for self-hosted servers.</p>
+        <p>Only if asked for: a CA file or a pinned key per account. Today the system trust store decides: publicly valid certificates, or your own CA added there; a refused certificate is explained in plain words.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 plan"></span>External security audit<span class="badge-s plan">open</span></h3>

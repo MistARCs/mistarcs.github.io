@@ -412,13 +412,13 @@
         <span class="t-btn t-red"></span>
         <span class="t-btn t-yellow"></span>
         <span class="t-btn t-green"></span>
-        <span class="t-title">ephemeral-session — memfd_create (RAM-only)</span>
+        <span class="t-title">privacy-session — Tails</span>
       </div>
       <div class="terminal-body">
-        <div><span class="comment"># Ephemeral execution: zero local binary, zero swap, zero disk footprint</span></div>
-        <div><span class="prompt">$</span> <span class="cmd">marc status --pool multi-jurisdiction</span></div>
-        <div><span class="accent">[OK]</span> Memory locked (mlockall) · Dual-Vault catalog decrypted in RAM</div>
-        <div><span class="accent">[OK]</span> Shards distributed across 4 autonomous backends (S3 · IMAP · SFTP · Git)</div>
+        <div><span class="comment"># Privacy mode: nothing kept on the computer, file plaintext only in locked memory</span></div>
+        <div><span class="prompt">$</span> <span class="cmd">mistarcs db status</span></div>
+        <div><span class="accent">[OK]</span> Database on the encrypted stick · decoy slot · keys locked in RAM</div>
+        <div><span class="accent">[OK]</span> Fragments on storages at 4 providers (S3 · IMAP · SFTP · WebDAV), over Tor</div>
         <div><span class="prompt">$</span> <span class="cmd">_</span></div>
       </div>
     </div>
@@ -452,9 +452,9 @@
 
       <div class="card">
         <span class="card-tag">02 // Zero-Trace Client</span>
-        <h3>Ephemeral In-Memory Core</h3>
+        <h3>Locked-Memory Core</h3>
         <p>
-          Built in Rust for fileless RAM execution, locked memory pages, and automatic zeroization without leaving local forensic footprints.
+          Built in Rust: keys, database and file plaintext stay in locked memory and are zeroized after use. On Tails nothing is left on the computer; on other systems this is best effort.
         </p>
       </div>
 
@@ -462,14 +462,14 @@
         <span class="card-tag">03 // Resilient by Default</span>
         <h3>Censorship &amp; Outage Survival</h3>
         <p>
-          Survive provider takedowns, API throttling, and regional blocks with stateless seed recovery and plausible deniability.
+          Survive provider takedowns, API throttling, and regional blocks: storages at four providers at least, the database mirrored on them, so password, second factor and your accounts restore everything. Privacy mode adds a decoy database for plausible deniability.
         </p>
       </div>
     </div>
 
     <section class="progress" id="progress">
       <h2 class="section-title">Build progress</h2>
-      <p class="subtitle" style="margin-bottom:0.4rem">Honest status of the open-source build, as of 29 Dec 2026. Each block is one capability, grey ones are open points from the roadmap — click a group for details.</p>
+      <p class="subtitle" style="margin-bottom:0.4rem">Honest status of the open-source build, as of 2 Jan 2027. Each block is one capability, grey ones are open points from the roadmap — click a group for details.</p>
       <p class="alpha-note">Public alpha: it works and is tested against real storages, but it is meant for testing only — no external audit yet, formats may change, use throwaway data. <a href="https://github.com/MistARCs/code/blob/main/ALPHA.md" target="_blank" rel="noopener">Known limits &rarr;</a></p>
       <div class="legend">
         <span><span class="cell done"></span> working</span>
@@ -479,27 +479,27 @@
       </div>
       <div class="grid">
       <a class="card card-link" href="core.html">
-        <span class="frac">15/23 working</span>
+        <span class="frac">18/24 working</span>
         <h3>Core engine</h3>
-        <div class="cells"><div class="cell done" title="Erasure coding (Reed-Solomon, k of n) — working"></div><div class="cell done" title="Segmenting — working"></div><div class="cell done" title="Self-healing / repair — working"></div><div class="cell done" title="Move fragments between nodes — working"></div><div class="cell done" title="Dynamic download scheduler — working"></div><div class="cell done" title="Placement by jurisdiction — working"></div><div class="cell done" title="Weighted placement — working"></div><div class="cell done" title="Quick check, scrubbing, read repair — working"></div><div class="cell done" title="Dead storage detection — working"></div><div class="cell done" title="One queue per storage — working"></div><div class="cell done" title="Learned connection limits — working"></div><div class="cell done" title="Virtual file system — working"></div><div class="cell done" title="Failure domains (sites) — working"></div><div class="cell done" title="Orphaned fragment cleanup — working"></div><div class="cell done" title="Separate upload and download limits — working"></div><div class="cell plan" title="Deletion queue with background worker — planned"></div><div class="cell plan" title="Retry throttled batch requests — planned"></div><div class="cell plan" title="Deduplication on put — planned"></div><div class="cell plan" title="Trash — planned"></div><div class="cell plan" title="Versions — planned"></div><div class="cell plan" title="Resumable transfers — planned"></div><div class="cell plan" title="Optional compression — planned"></div><div class="cell plan" title="A subfolder per archive — planned"></div></div>
+        <div class="cells"><div class="cell done" title="Erasure coding (Reed-Solomon, k of n) — working"></div><div class="cell done" title="Segmenting — working"></div><div class="cell done" title="Self-healing / repair — working"></div><div class="cell done" title="Move fragments between nodes — working"></div><div class="cell done" title="Dynamic download scheduler — working"></div><div class="cell done" title="Placement by jurisdiction — working"></div><div class="cell done" title="Weighted placement — working"></div><div class="cell done" title="Quick check, scrubbing, read repair — working"></div><div class="cell done" title="Dead storage detection — working"></div><div class="cell done" title="One queue per storage — working"></div><div class="cell done" title="Learned connection limits — working"></div><div class="cell done" title="Virtual file system — working"></div><div class="cell done" title="Failure domains (sites) — working"></div><div class="cell done" title="Orphaned fragment cleanup — working"></div><div class="cell done" title="Separate upload and download limits — working"></div><div class="cell done" title="Deletion queue with background worker — working"></div><div class="cell done" title="Trash — working"></div><div class="cell done" title="Four providers at least — working"></div><div class="cell plan" title="Retry throttled batch requests — planned"></div><div class="cell plan" title="Deduplication on put — planned"></div><div class="cell plan" title="Versions — planned"></div><div class="cell plan" title="Resumable transfers — planned"></div><div class="cell plan" title="Optional compression — planned"></div><div class="cell plan" title="A subfolder per archive — planned"></div></div>
         <span class="details">Details &rarr;</span>
       </a>
       <a class="card card-link" href="security.html">
-        <span class="frac">10/20 working</span>
+        <span class="frac">17/22 working</span>
         <h3>Security</h3>
-        <div class="cells"><div class="cell done" title="Per-file encryption (XChaCha20-Poly1305) — working"></div><div class="cell done" title="Vault (Argon2id) — working"></div><div class="cell done" title="Key slots — working"></div><div class="cell done" title="Encrypted catalog — working"></div><div class="cell done" title="Encrypted fragment headers — working"></div><div class="cell done" title="Manifest files (catalog-free restore) — working"></div><div class="cell done" title="Wandering hidden database — working"></div><div class="cell done" title="Hardware key for the database (YubiKey) — working"></div><div class="cell done" title="TPM unlock aid — working"></div><div class="cell done" title="Credentials in the encrypted vault — working"></div><div class="cell plan" title="YubiKey on Linux and Tails — planned"></div><div class="cell plan" title="OATH password on the YubiKey — planned"></div><div class="cell plan" title="Decoy vault (plausible deniability) — planned"></div><div class="cell plan" title="Containers in privacy mode — planned"></div><div class="cell plan" title="Chaff and padding — planned"></div><div class="cell plan" title="Anti-forensic RAM-only operation (Tails) — planned"></div><div class="cell plan" title="Passkey / FIDO2 key — planned"></div><div class="cell plan" title="Encrypted node file — planned"></div><div class="cell plan" title="Per-node TLS trust — planned"></div><div class="cell plan" title="External security audit — planned"></div></div>
+        <div class="cells"><div class="cell done" title="Per-file encryption (XChaCha20-Poly1305) — working"></div><div class="cell done" title="Vault (Argon2id) — working"></div><div class="cell done" title="Key slots — working"></div><div class="cell done" title="Encrypted catalog — working"></div><div class="cell done" title="Encrypted fragment headers — working"></div><div class="cell done" title="Manifest files (catalog-free restore) — working"></div><div class="cell done" title="Wandering hidden database — working"></div><div class="cell done" title="Hardware key for the database (YubiKey) — working"></div><div class="cell done" title="TPM unlock aid — working"></div><div class="cell done" title="Credentials in the encrypted vault — working"></div><div class="cell done" title="YubiKey on Linux and Tails — working"></div><div class="cell done" title="Decoy vault (plausible deniability) — working"></div><div class="cell done" title="Containers in privacy mode — working"></div><div class="cell done" title="Chaff and padding — working"></div><div class="cell done" title="Encrypted stick file — working"></div><div class="cell done" title="Database mirrored on the storages — working"></div><div class="cell done" title="File plaintext only in locked worker processes — working"></div><div class="cell plan" title="OATH password on the YubiKey — planned"></div><div class="cell plan" title="Anti-forensic RAM-only operation (Tails) — planned"></div><div class="cell plan" title="Passkey / FIDO2 key — planned"></div><div class="cell plan" title="Per-node TLS trust — planned"></div><div class="cell plan" title="External security audit — planned"></div></div>
         <span class="details">Details &rarr;</span>
       </a>
       <a class="card card-link" href="connectors.html">
-        <span class="frac">9/17 working</span>
+        <span class="frac">11/17 working</span>
         <h3>Storage connectors</h3>
-        <div class="cells"><div class="cell done" title="Local / NAS — working"></div><div class="cell done" title="S3 — working"></div><div class="cell done" title="WebDAV — working"></div><div class="cell done" title="FTP — working"></div><div class="cell done" title="SFTP — working"></div><div class="cell done" title="IMAP — working"></div><div class="cell done" title="SMB — working"></div><div class="cell done" title="OneDrive — working"></div><div class="cell done" title="Google Drive — working"></div><div class="cell prog" title="Telegram — in progress"></div><div class="cell prog" title="Dropbox — in progress"></div><div class="cell prog" title="Disguise transformers — in progress"></div><div class="cell plan" title="IMAP with OAuth (XOAUTH2) — planned"></div><div class="cell plan" title="App registrations for Google and Dropbox — planned"></div><div class="cell plan" title="Batch deletion for S3 and Dropbox — planned"></div><div class="cell plan" title="Trash or permanent delete — planned"></div><div class="cell plan" title="Discord — planned"></div></div>
+        <div class="cells"><div class="cell done" title="Local / NAS — working"></div><div class="cell done" title="S3 — working"></div><div class="cell done" title="WebDAV — working"></div><div class="cell done" title="FTP — working"></div><div class="cell done" title="SFTP — working"></div><div class="cell done" title="IMAP — working"></div><div class="cell done" title="SMB — working"></div><div class="cell done" title="OneDrive — working"></div><div class="cell done" title="Google Drive — working"></div><div class="cell done" title="IMAP with OAuth (XOAUTH2) — working"></div><div class="cell done" title="Trash or permanent delete — working"></div><div class="cell prog" title="Telegram — in progress"></div><div class="cell prog" title="Dropbox — in progress"></div><div class="cell prog" title="Disguise transformers — in progress"></div><div class="cell plan" title="App registrations for Google and Dropbox — planned"></div><div class="cell plan" title="Batch deletion for S3 and Dropbox — planned"></div><div class="cell plan" title="Discord — planned"></div></div>
         <span class="details">Details &rarr;</span>
       </a>
       <a class="card card-link" href="platforms.html">
-        <span class="frac">7/15 working</span>
+        <span class="frac">8/15 working</span>
         <h3>Clients &amp; platforms</h3>
-        <div class="cells"><div class="cell done" title="CLI (Windows / Linux) — working"></div><div class="cell done" title="Interactive shell — working"></div><div class="cell done" title="Operating modes — working"></div><div class="cell done" title="Managed policy — working"></div><div class="cell done" title="Plugin system — working"></div><div class="cell done" title="Tor / SOCKS5 — working"></div><div class="cell done" title="Linux static build — working"></div><div class="cell plan" title="Tails package — planned"></div><div class="cell plan" title="Windows Explorer GUI — planned"></div><div class="cell plan" title="Linux FUSE mount — planned"></div><div class="cell plan" title="Android — planned"></div><div class="cell plan" title="iOS — planned"></div><div class="cell plan" title="macOS — planned"></div><div class="cell plan" title="Team server — planned"></div><div class="cell plan" title="Reproducible builds and signed releases — planned"></div></div>
+        <div class="cells"><div class="cell done" title="CLI (Windows / Linux) — working"></div><div class="cell done" title="Interactive shell — working"></div><div class="cell done" title="Operating modes — working"></div><div class="cell done" title="Managed policy — working"></div><div class="cell done" title="Plugin system — working"></div><div class="cell done" title="Tor / SOCKS5 — working"></div><div class="cell done" title="Linux static build — working"></div><div class="cell done" title="Tails package — working"></div><div class="cell plan" title="Windows Explorer GUI — planned"></div><div class="cell plan" title="Linux FUSE mount — planned"></div><div class="cell plan" title="Android — planned"></div><div class="cell plan" title="iOS — planned"></div><div class="cell plan" title="macOS — planned"></div><div class="cell plan" title="Team server — planned"></div><div class="cell plan" title="Reproducible builds and signed releases — planned"></div></div>
         <span class="details">Details &rarr;</span>
       </a>
       </div>
@@ -507,7 +507,7 @@
 
     <section class="editions" id="editions">
       <h2 class="section-title">Planned editions</h2>
-      <p class="subtitle" style="margin-bottom:1.3rem">Roadmap — not available yet. Every edition is open source.</p>
+      <p class="subtitle" style="margin-bottom:1.3rem">Roadmap — not available yet. Today there is one program for testing: its privacy mode (in Tails) and single mode (on every system) are the start of Max Security and Standard; Team and Enterprise do not exist yet. Every edition is open source.</p>
       <div class="grid">
       <div class="card ed-card">
         <span class="card-tag">Planned</span>
