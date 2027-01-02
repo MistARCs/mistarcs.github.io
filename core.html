@@ -21,7 +21,7 @@
   <main class="container" style="padding-top:3rem;">
     <a href="index.html#progress" class="backlink">&larr; Build progress</a>
     <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Core engine</h1>
-    <p class="subtitle">The engine that splits, distributes and restores files. &nbsp;<strong style="color:var(--text)">15/23 working.</strong> Status as of 29 Dec 2026.</p>
+    <p class="subtitle">The engine that splits, distributes and restores files. &nbsp;<strong style="color:var(--text)">18/24 working.</strong> Status as of 2 Jan 2027.</p>
     <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Working</h2>
     <div>
       <div class="item">
@@ -30,7 +30,7 @@
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Segmenting<span class="badge-s done">working</span></h3>
-        <p>Files are cut into segments (default 4 MB) and processed in RAM. The segment size shrinks automatically to stay within a node&#x27;s maximum object size.</p>
+        <p>Files are cut into segments (default 4 MiB) and processed in RAM. The segment size shrinks automatically to stay within a node&#x27;s maximum object size.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>Self-healing / repair<span class="badge-s done">working</span></h3>
@@ -84,13 +84,21 @@
         <h3><span class="dot2 done"></span>Separate upload and download limits<span class="badge-s done">working</span></h3>
         <p><code>node train</code> keeps one connection count for uploads and one for downloads, since providers often behave differently in each direction.</p>
       </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Deletion queue with background worker<span class="badge-s done">working</span></h3>
+        <p><code>rm</code> records the fragments; in the shell it returns at once and a background job deletes them, striking each only after it is gone, so an unreachable storage leaves nothing behind.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Trash<span class="badge-s done">working</span></h3>
+        <p>Optional: <code>rm</code> moves to a trash folder that is emptied after a set number of days (or only by hand); immutable files never land there.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Four providers at least<span class="badge-s done">working</span></h3>
+        <p>Files are stored only once storages at four different providers are configured, so no single provider can lose or hand over a file; more storages of the same provider are welcome on top.</p>
+      </div>
     </div>
     <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Open (roadmap)</h2>
     <div>
-      <div class="item">
-        <h3><span class="dot2 plan"></span>Deletion queue with background worker<span class="badge-s plan">open</span></h3>
-        <p><code>rm</code> records the fragments and returns at once; a worker deletes them and strikes each only after it is gone, so an unreachable storage leaves no garbage.</p>
-      </div>
       <div class="item">
         <h3><span class="dot2 plan"></span>Retry throttled batch requests<span class="badge-s plan">open</span></h3>
         <p>Collect batch parts a provider throttled and send them again after its retry-after, as Microsoft and Google recommend.</p>
@@ -98,10 +106,6 @@
       <div class="item">
         <h3><span class="dot2 plan"></span>Deduplication on put<span class="badge-s plan">open</span></h3>
         <p>Standard mode: the same content (BLAKE3 hash and size) gives only a new entry, no upload; only within one catalog. Not in privacy mode.</p>
-      </div>
-      <div class="item">
-        <h3><span class="dot2 plan"></span>Trash<span class="badge-s plan">open</span></h3>
-        <p>Optional: <code>rm</code> moves to a trash folder that is purged after a set number of days; immutable files never land there.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 plan"></span>Versions<span class="badge-s plan">open</span></h3>

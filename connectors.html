@@ -21,7 +21,7 @@
   <main class="container" style="padding-top:3rem;">
     <a href="index.html#progress" class="backlink">&larr; Build progress</a>
     <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);">Storage connectors</h1>
-    <p class="subtitle">Anything that can store and read data can be a backend. Every connector is a plugin. &nbsp;<strong style="color:var(--text)">9/17 working.</strong> Status as of 29 Dec 2026.</p>
+    <p class="subtitle">Anything that can store and read data can be a backend. Every connector is a plugin. &nbsp;<strong style="color:var(--text)">11/17 working.</strong> Status as of 2 Jan 2027.</p>
     <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Working</h2>
     <div>
       <div class="item">
@@ -46,7 +46,7 @@
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>IMAP<span class="badge-s done">working</span></h3>
-        <p>Uses any IMAP mailbox as object storage (fragments as mail attachments), without sending mail; batch deletion. Tested against a real Dovecot server over TLS.</p>
+        <p>Uses any IMAP mailbox as object storage (fragments as mail text), without sending mail; batch deletion. Tested against a real Dovecot server over TLS and against Outlook.com.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 done"></span>SMB<span class="badge-s done">working</span></h3>
@@ -59,6 +59,14 @@
       <div class="item">
         <h3><span class="dot2 done"></span>Google Drive<span class="badge-s done">working</span></h3>
         <p>Drive API, keeps file ids in the catalog (no lookups), batch deletion. Live-tested with a real account.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>IMAP with OAuth (XOAUTH2)<span class="badge-s done">working</span></h3>
+        <p>Outlook.com and Microsoft 365 no longer accept passwords for IMAP: the plugin signs in with XOAUTH2 and renews the access token itself.</p>
+      </div>
+      <div class="item">
+        <h3><span class="dot2 done"></span>Trash or permanent delete<span class="badge-s done">working</span></h3>
+        <p>Google Drive and OneDrive delete for good by default; <code>delete = trash</code> keeps the provider&#x27;s trash (which still counts against the quota).</p>
       </div>
     </div>
     <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">In progress</h2>
@@ -79,20 +87,12 @@
     <h2 style="font-size:1.1rem;margin:2rem 0 0.6rem;color:var(--muted);">Open (roadmap)</h2>
     <div>
       <div class="item">
-        <h3><span class="dot2 plan"></span>IMAP with OAuth (XOAUTH2)<span class="badge-s plan">open</span></h3>
-        <p>Outlook.com and Microsoft 365 no longer accept passwords for IMAP.</p>
-      </div>
-      <div class="item">
         <h3><span class="dot2 plan"></span>App registrations for Google and Dropbox<span class="badge-s plan">open</span></h3>
         <p>Verified apps so anyone can sign in without their own developer project; Microsoft publisher verification.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 plan"></span>Batch deletion for S3 and Dropbox<span class="badge-s plan">open</span></h3>
         <p>DeleteObjects and delete_batch, as already done for Google Drive, OneDrive and IMAP.</p>
-      </div>
-      <div class="item">
-        <h3><span class="dot2 plan"></span>Trash or permanent delete<span class="badge-s plan">open</span></h3>
-        <p>Choose per storage whether deleted fragments go to the provider&#x27;s trash (still counts against the quota) or are removed for good.</p>
       </div>
       <div class="item">
         <h3><span class="dot2 plan"></span>Discord<span class="badge-s plan">open</span></h3>
